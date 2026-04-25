@@ -372,8 +372,11 @@
         const locCount = Object.keys(this.moduleData.module.locations).length;
         console.log(`[DungeonMasterAI] Multi-file module loaded: "${name}" — ${locCount} areas.`);
 
-        // Grab the Three.js scene from xrblocks core
+        // Grab the Three.js scene from xrblocks core and add ourselves to it!
+        // If the main script is not in the scene graph, xrblocks will cull it
+        // and its children (the UI) will be invisible.
         this.#scene = xb.core.scene;
+        this.#scene.add(this);
 
         // Build world
         this.#setupLighting();
