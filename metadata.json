@@ -1,0 +1,7 @@
+{
+    "metadata": {
+        "name": "The Keep on the Borderlands",
+        "description": "An introductory AD&D-style wilderness and dungeon adventure centered on a fortified keep that serves as a base for expeditions against the nearby Caves of Chaos.",
+        "default_mr_environment": "Keep"
+    }
+}

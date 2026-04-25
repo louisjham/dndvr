@@ -1,0 +1,104 @@
+{
+"tables": {
+    "rumors": [
+        {
+            "id": "rumor_01",
+            "text": "A merchant was captured by the evil men, but he left his magic sword behind.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_02",
+            "text": "The phrase 'Bree-Yark' is goblin for 'we surrender!'",
+            "is_true": false
+        },
+        {
+            "id": "rumor_03",
+            "text": "Altars are very dangerous.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_04",
+            "text": "There is a wand of paralyzation hidden in the caves.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_05",
+            "text": "The bugbears possess a magic shield.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_06",
+            "text": "The monsters in the caves are fighting each other.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_07",
+            "text": "The goblin chief has a cloak of elvenkind.",
+            "is_true": false
+        },
+        {
+            "id": "rumor_08",
+            "text": "There is a great treasure hidden in the water.",
+            "is_true": true
+        },
+        {
+            "id": "rumor_09",
+            "text": "The ogre is afraid of fire.",
+            "is_true": false
+        },
+        {
+            "id": "rumor_10",
+            "text": "A beautiful captive is held by the evil priests.",
+            "is_true": false
+        }
+    ],
+    "random_encounters": {
+        "wilderness_day": [
+            {
+                "roll": "1",
+                "encounter": "mon_goblin_wandering_01",
+                "qty": "2d4",
+                "notes": "Scouting party."
+            },
+            {
+                "roll": "2",
+                "encounter": "mon_orc_01",
+                "qty": "1d6",
+                "notes": "Hunting party."
+            },
+            {
+                "roll": "3",
+                "encounter": "mon_pit_viper",
+                "qty": "1d4",
+                "notes": "Hidden in the brush."
+            }
+        ],
+        "caves_lower_level": [
+            {
+                "roll": "1",
+                "encounter": "mon_goblin_wandering_01",
+                "qty": "1d6",
+                "notes": "Carrying messages or stolen food."
+            },
+            {
+                "roll": "2",
+                "encounter": "mon_orc_01",
+                "qty": "1d4",
+                "notes": "Patrolling their territory."
+            },
+            {
+                "roll": "3",
+                "encounter": "mon_giant_rat_02",
+                "qty": "2d6",
+                "notes": "Scavenging for corpses."
+            },
+            {
+                "roll": "4",
+                "encounter": "mon_gray_ooze_01",
+                "qty": "1",
+                "notes": "Sliding along the ceiling."
+            }
+        ]
+    }
+}
+}

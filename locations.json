@@ -1,0 +1,1390 @@
+{
+  "locations": {
+    "area_01": {
+      "name": "Approach to the Keep",
+      "read_aloud": "Ahead, up the winding road, atop a sheer-walled mount of stone, looms the great KEEP. Here, at one of civilization’s strongholds between good lands and bad, you will base yourselves and equip for forays against the wicked monsters who lurk in the wilds...",
+      "dm_notes": "This area serves as the opening staging point for the adventure. The player characters are assumed to be novice adventurers arriving at the Keep on the Borderlands in search of fame, fortune, and experience.",
+      "connections": [
+        {
+          "to": "area_02",
+          "direction": "ahead",
+          "type": "main gate"
+        }
+      ],
+      "features": [
+        {
+          "type": "narrative_setup",
+          "location": "road leading to the Keep",
+          "dc": null,
+          "description": "Opening adventure staging area."
+        },
+        {
+          "type": "rumor_hook",
+          "location": "before entering the Keep",
+          "dc": null,
+          "description": "The DM may privately give each player one rumor about the Caves of Chaos."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "KeepApproach",
+        "mr_environment": "Wilderness"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_02": {
+      "name": "Main Gate",
+      "read_aloud": "Two towers 30’ high with battlements flank a gatehouse 20’ high. All have holes for bow and crossbow fire. A deep crevice in front of the place is spanned by a drawbridge...",
+      "dm_notes": "The drawbridge is usually up. Two men-at-arms approach when the drawbridge is lowered and the portcullis raised. They require that visitors put their weapons away before entry.",
+      "connections": [
+        {
+          "to": "area_01",
+          "direction": "south",
+          "type": "rocky track"
+        },
+        {
+          "to": "area_05",
+          "direction": "north",
+          "type": "gated passage"
+        },
+        {
+          "to": "area_03",
+          "direction": "east",
+          "type": "tower access"
+        },
+        {
+          "to": "area_04",
+          "direction": "west",
+          "type": "tower access"
+        }
+      ],
+      "features": [
+        {
+          "type": "drawbridge",
+          "location": "before the gatehouse",
+          "dc": null,
+          "description": "Usually raised."
+        },
+        {
+          "type": "portcullis",
+          "location": "entry passage",
+          "dc": null,
+          "description": "Heavy defensive portcullis."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "MainGateFortress",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_gate_guard_01",
+          "npc_gate_guard_02"
+        ],
+        "items": []
+      }
+    },
+    "area_03": {
+      "name": "East Flanking Tower",
+      "read_aloud": "",
+      "dm_notes": "Atop the tower are four crossbowmen with loaded crossbows. Inside are twelve additional men-at-arms. The three floors contain supplies of bolts, arrows, spears, rocks, and barrels of oil for defense.",
+      "connections": [
+        {
+          "to": "area_02",
+          "direction": "west",
+          "type": "tower access"
+        }
+      ],
+      "features": [
+        {
+          "type": "defensive_supplies",
+          "location": "upper floors",
+          "dc": null,
+          "description": "Bolts, arrows, spears, rocks, and oil."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "GateTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman"
+        ],
+        "items": []
+      }
+    },
+    "area_04": {
+      "name": "West Flanking Tower",
+      "read_aloud": "",
+      "dm_notes": "This tower is identical in function and arrangement to the east flanking tower.",
+      "connections": [
+        {
+          "to": "area_02",
+          "direction": "east",
+          "type": "tower access"
+        }
+      ],
+      "features": [
+        {
+          "type": "defensive_supplies",
+          "location": "upper floors",
+          "dc": null,
+          "description": "Bolts, arrows, spears, rocks, and oil."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "GateTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_crossbowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman",
+          "npc_tower_bowman"
+        ],
+        "items": []
+      }
+    },
+    "area_05": {
+      "name": "Entry Yard",
+      "read_aloud": "This narrow place is paved.",
+      "dm_notes": "All entrants save members of the garrison are required to dismount and stable their animals. The corporal of the watch is stationed here with a scribe and two additional men-at-arms.",
+      "connections": [
+        {
+          "to": "area_02",
+          "direction": "south",
+          "type": "gate passage"
+        },
+        {
+          "to": "area_06",
+          "direction": "east",
+          "type": "stable access"
+        },
+        {
+          "to": "area_07",
+          "direction": "west",
+          "type": "warehouse access"
+        }
+      ],
+      "features": [
+        {
+          "type": "checkpoint",
+          "location": "yard center",
+          "dc": null,
+          "description": "Visitors are recorded, dismounted, and processed here."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "EntryYard",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_corporal_of_watch",
+          "npc_scribe_01",
+          "npc_gate_guard_01",
+          "npc_gate_guard_02",
+          "npc_lackey",
+          "npc_lackey",
+          "npc_lackey"
+        ],
+        "items": []
+      }
+    },
+    "area_06": {
+      "name": "Common Stable",
+      "read_aloud": "",
+      "dm_notes": "This long building is about 15 feet high, with a 3-foot parapet atop its flat roof so that it can be used in defense of the gate. There are always 5-8 lackeys inside tending horses and gear.",
+      "connections": [
+        {
+          "to": "area_05",
+          "direction": "west",
+          "type": "stable doors"
+        }
+      ],
+      "features": [
+        {
+          "type": "parapet",
+          "location": "roof",
+          "dc": null,
+          "description": "Flat roof with 3-foot parapet usable in defense."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "KeepStable",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [
+          "mon_light_horse",
+          "mon_light_horse",
+          "mon_draft_horse",
+          "mon_draft_horse"
+        ],
+        "npcs": [
+          "npc_lackey",
+          "npc_lackey",
+          "npc_lackey",
+          "npc_lackey",
+          "npc_lackey"
+        ],
+        "items": []
+      }
+    },
+    "area_07": {
+      "name": "Common Warehouse",
+      "read_aloud": "",
+      "dm_notes": "Visiting merchants and other travelers who have quantities of goods are required to keep their materials here until sold or removed. The double doors are chained and padlocked, and the corporal of the watch holds the keys.",
+      "connections": [
+        {
+          "to": "area_05",
+          "direction": "east",
+          "type": "double doors"
+        }
+      ],
+      "features": [
+        {
+          "type": "locked_doors",
+          "location": "main entrance",
+          "dc": null,
+          "description": "Double doors chained and padlocked. The corporal of the watch has the keys."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "KeepWarehouse",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": [
+          "item_trade_goods_01"
+        ]
+      }
+    },
+    "area_08": {
+      "name": "Bailiff's Tower",
+      "read_aloud": "",
+      "dm_notes": "The superintendent of the outer bailey lives here. The lower floor serves as shared office space for the bailiff and scribe. Hidden treasure and magic arrows are present in the bailiff's quarters.",
+      "connections": [],
+      "features": [
+        {
+          "type": "hidden_treasure",
+          "location": "bailiff's old boots in armoire",
+          "dc": null,
+          "description": "50 gold pieces hidden in the bailiff's old boots."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "BailiffsTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_bailiff",
+          "npc_scribe_01",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_leather",
+          "npc_bailiff_guard_chain",
+          "npc_bailiff_guard_chain",
+          "npc_bailiff_guard_chain",
+          "npc_bailiff_guard_chain",
+          "npc_bailiff_guard_chain",
+          "npc_bailiff_guard_chain"
+        ],
+        "items": [
+          "item_sword_plus_1_bailiff",
+          "item_plate_mail_plus_1_bailiff",
+          "item_magic_arrows_01",
+          "item_jeweled_inkpot"
+        ]
+      }
+    },
+    "area_09": {
+      "name": "Private Apartments",
+      "read_aloud": "",
+      "dm_notes": "Special quarters are available for well-to-do families, rich merchants, guildmasters, and similar persons. Five small apartments along the south wall are occupied by families.",
+      "connections": [
+        {
+          "to": "area_10",
+          "direction": "east",
+          "type": "interior apartment access"
+        },
+        {
+          "to": "area_11",
+          "direction": "west",
+          "type": "interior apartment access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "PrivateApartments",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_10": {
+      "name": "Private Apartment 7a - Jewel Merchant",
+      "read_aloud": "",
+      "dm_notes": "The eastern portion houses a jewel merchant and his wife, guarded by two 2nd-level fighters. Each guard commands a huge trained dog. The merchant has a locked iron box with platinum and gold.",
+      "connections": [
+        {
+          "to": "area_09",
+          "direction": "west",
+          "type": "apartment doorway"
+        }
+      ],
+      "features": [
+        {
+          "type": "locked_container",
+          "location": "merchant's room",
+          "dc": null,
+          "description": "Locked iron box containing 200 platinum pieces and 100 gold pieces."
+        },
+        {
+          "type": "hidden_treasure",
+          "location": "merchant's belt",
+          "dc": null,
+          "description": "Ten gems worth 100 gold pieces each secreted in the merchant's belt."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "JewelMerchantSuite",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [
+          "mon_huge_dog",
+          "mon_huge_dog"
+        ],
+        "npcs": [
+          "npc_jewel_merchant",
+          "npc_merchant_wife",
+          "npc_merchant_guard",
+          "npc_merchant_guard"
+        ],
+        "items": [
+          "item_locked_iron_box_01",
+          "item_merchant_gems_01",
+          "item_wifes_jewelry_01"
+        ]
+      }
+    },
+    "area_11": {
+      "name": "Private Apartment 7b - Priest",
+      "read_aloud": "",
+      "dm_notes": "The western portion houses a jovial priest and two silent acolytes. In truth, all three are chaotic and evil, sent to spy upon and betray those who challenge the monsters in the caves.",
+      "connections": [
+        {
+          "to": "area_09",
+          "direction": "east",
+          "type": "apartment doorway"
+        }
+      ],
+      "features": [
+        {
+          "type": "deception",
+          "location": "entire apartment",
+          "dc": null,
+          "description": "Priest and acolytes pose as friendly clergy but are actually chaotic evil spies."
+        },
+        {
+          "type": "hidden_treasure",
+          "location": "small sack hidden in priest's chair",
+          "dc": null,
+          "description": "Contains mixed coinage and a jeweled clasp."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "FalsePriest",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_false_priest",
+          "npc_evil_acolyte",
+          "npc_evil_acolyte"
+        ],
+        "items": [
+          "item_plate_mail_plus_1_priest",
+          "item_shield_plus_1_priest",
+          "item_mace_plus_1_priest",
+          "item_cleric_scroll_01",
+          "item_bribe_sack_01"
+        ]
+      }
+    },
+    "area_12": {
+      "name": "Smithy and Armorer",
+      "read_aloud": "This sturdy building rises about 20 feet high, with the usual parapet above and walls pierced for defense. The lower floor is filled with the heat and clamor of a working forge.",
+      "dm_notes": "The lower floor contains a forge, bellows, and tools for shoeing horses and mules, making weapons, repairing armor, and similar work. A jar hidden in the smith's bedroom holds 27 electrum pieces.",
+      "connections": [],
+      "features": [
+        {
+          "type": "hidden_treasure",
+          "location": "smith's bedroom",
+          "dc": null,
+          "description": "A jar hidden in the bedroom holds 27 electrum pieces."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "KeepSmithy",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_smith_01",
+          "npc_smith_assistant_01",
+          "npc_smith_assistant_01"
+        ],
+        "items": [
+          "item_sword_shop_01",
+          "item_sword_shop_02",
+          "item_mace_shop_01",
+          "item_chain_mail_shop_01",
+          "item_spear_shop_01",
+          "item_spear_shop_01",
+          "item_spear_shop_01",
+          "item_spear_shop_01"
+        ]
+      }
+    },
+    "area_13": {
+      "name": "Provisioner",
+      "read_aloud": "This low building houses a shop stocked with the ordinary equipment needed by dungeon adventurers.",
+      "dm_notes": "The provisioner sells the equipment listed in the rulebook, but not armor or mounts. He buys equipment from adventurers at 50% of listed price. His strongbox contains 100 gold pieces, 16 electrum pieces, and 30 copper pieces.",
+      "connections": [
+        {
+          "to": "area_14",
+          "direction": "east",
+          "type": "adjacent storefront"
+        }
+      ],
+      "features": [
+        {
+          "type": "strongbox",
+          "location": "shop interior",
+          "dc": null,
+          "description": "Contains 100 gold pieces, 16 electrum pieces, and 30 copper pieces."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "ProvisionerShop",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_provisioner_01"
+        ],
+        "items": [
+          "item_shop_shield_01",
+          "item_shop_shield_01",
+          "item_shop_shield_01"
+        ]
+      }
+    },
+    "area_14": {
+      "name": "Trader",
+      "read_aloud": "This trader's establishment handles armor, weapons, and larger quantities of valuable goods.",
+      "dm_notes": "The trader deals in armor, weapons, salt, spices, cloth, rare woods, and similar goods. Purchases from adventurers are at 50% listed cost, except furs, which he will buy at full value. Hidden beneath the floorboards are 500 gold pieces and 1,110 silver pieces.",
+      "connections": [
+        {
+          "to": "area_13",
+          "direction": "west",
+          "type": "adjacent storefront"
+        }
+      ],
+      "features": [
+        {
+          "type": "hidden_treasure",
+          "location": "beneath apartment floorboards",
+          "dc": null,
+          "description": "Hidden cache of 500 gold pieces and 1,110 silver pieces."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "TraderStore",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_trader_01",
+          "npc_trader_son_01",
+          "npc_trader_son_01"
+        ],
+        "items": []
+      }
+    },
+    "area_15": {
+      "name": "Loan Bank",
+      "read_aloud": "A sign on this shop states clearly that it is under the direct protection of the Keep.",
+      "dm_notes": "Money and gems may be exchanged here for a 10% fee. Wealth can be stored safely, and loans are available at 10% interest per month. The cellar strong room is protected by a locked iron door leading to a small vault with 12 compartments. Several compartments contain treasure; some are trapped with poison needles, sleeping gas, arrow trap, or pit vipers.",
+      "connections": [],
+      "features": [
+        {
+          "type": "vault",
+          "location": "cellar strong room",
+          "dc": null,
+          "description": "Locked iron door leads to a vault with 12 locked compartments."
+        },
+        {
+          "type": "trap",
+          "location": "vault compartment #5",
+          "dc": null,
+          "description": "Sleeping gas trap. No save; sleep for 3 turns."
+        },
+        {
+          "type": "trap",
+          "location": "vault compartment #6",
+          "dc": null,
+          "description": "Contains four pit vipers."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "BankVault",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [
+          "mon_pit_viper",
+          "mon_pit_viper",
+          "mon_pit_viper",
+          "mon_pit_viper"
+        ],
+        "npcs": [
+          "npc_banker_01",
+          "npc_bank_clerk_01",
+          "npc_bank_guard_01",
+          "npc_bank_watchman_01"
+        ],
+        "items": [
+          "item_carved_ivory_tusk",
+          "item_silver_cup",
+          "item_crystal_decanter",
+          "item_jade_ring",
+          "item_jeweled_dagger_scabbard",
+          "item_vault_compartment_07",
+          "item_vault_compartment_10"
+        ]
+      }
+    },
+    "area_16": {
+      "name": "Watch Tower",
+      "read_aloud": "This 45-foot tower rises above the keep, fitted with the usual devices for defense.",
+      "dm_notes": "The tower houses six men-at-arms in chain mail with bows and swords, six others in leather with shields and pole arms, and the captain of the watch. The upper story stores 200 arrows, rocks, 2 barrels of oil, and 24 spears.",
+      "connections": [],
+      "features": [
+        {
+          "type": "defensive_supplies",
+          "location": "upper story",
+          "dc": null,
+          "description": "Stores 200 arrows, rocks, 2 barrels of oil, and 24 spears."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "WatchTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_watch_captain_01",
+          "npc_watchman_chain_01",
+          "npc_watchman_chain_01",
+          "npc_watchman_chain_01",
+          "npc_watchman_leather_01",
+          "npc_watchman_leather_01",
+          "npc_watchman_leather_01"
+        ],
+        "items": [
+          "item_silver_flagon_tankard"
+        ]
+      }
+    },
+    "area_17": {
+      "name": "Fountain Square",
+      "read_aloud": "A large, gushing fountain stands in the center of the square.",
+      "dm_notes": "On holidays, local farmers and tradesmen set up small booths here to sell their goods.",
+      "connections": [],
+      "features": [
+        {
+          "type": "market_space",
+          "location": "surrounding square",
+          "dc": null,
+          "description": "Used for temporary booths and local trade on holidays."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "FountainSquare",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_18": {
+      "name": "Travelers Inn",
+      "read_aloud": "This long, low structure offers a few private rooms and a large common sleeping room for travelers.",
+      "dm_notes": "There are five small private rooms and a large common room sleeping twelve. Private rooms cost 1 gp per night; the common room costs 1 sp per night.",
+      "connections": [],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "TravelersInn",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_19": {
+      "name": "Tavern",
+      "read_aloud": "This place is a favorite of visitors and inhabitants of the Keep alike. The food is excellent, the drinks generous and good, and the place is always active.",
+      "dm_notes": "There are usually 4-16 patrons here at any time. The barkeep may share rumors about the lands around the Keep if treated as a good customer. Hidden in an old crock under empty flour bags in the back room are 82 copper pieces, 29 silver pieces, 40 electrum pieces, and 17 gold pieces.",
+      "connections": [],
+      "features": [
+        {
+          "type": "rumor_source",
+          "location": "barroom",
+          "dc": null,
+          "description": "The barkeep sometimes shares local stories, about half of which may be true."
+        },
+        {
+          "type": "hidden_treasure",
+          "location": "back room under empty flour bags in old crock",
+          "dc": null,
+          "description": "Contains coins."
+        },
+        {
+          "type": "mercenary_hiring",
+          "location": "common room",
+          "dc": null,
+          "description": "Possible gathering place for mercenary men-at-arms available for hire."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "BusyTavern",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_tavern_keeper_01",
+          "npc_tavern_son_01",
+          "npc_pot_boy_01",
+          "npc_mercenary_01",
+          "npc_mercenary_01"
+        ],
+        "items": []
+      }
+    },
+    "area_20": {
+      "name": "Guild House",
+      "read_aloud": "This two-story building serves traveling guild members and watches the traffic passing through the Keep.",
+      "dm_notes": "This is a fee-collection and administrative post. Traders pay 5% dues on merchandise for Guild protection; craftsmen and artisans must gain permission to enter or leave the land for a fee. A strongbox under the Master's bed holds 712 gold pieces.",
+      "connections": [
+        {
+          "to": "area_21",
+          "direction": "east",
+          "type": "across way"
+        }
+      ],
+      "features": [
+        {
+          "type": "hidden_treasure",
+          "location": "under Guild Master's bed",
+          "dc": null,
+          "description": "Strongbox holding 712 gold pieces."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "GuildHouse",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_guild_master_01",
+          "npc_guild_clerk_01",
+          "npc_guild_clerk_01",
+          "npc_guild_guard_01",
+          "npc_guild_guard_01"
+        ],
+        "items": []
+      }
+    },
+    "area_21": {
+      "name": "Chapel",
+      "read_aloud": "This peaked-roof building rises two stories high, its interior forming one large room. At the eastern end stands the altar, above which a tall colored glass window glows.",
+      "dm_notes": "The spiritual center of the Keep. An offering box is fastened atop a heavy pedestal in the southeast corner. The Curate is the most influential person in the Keep after the Castellan. Hidden beneath the offering box pedestal is a secret compartment containing several magic potions and a magic scroll.",
+      "connections": [
+        {
+          "to": "area_20",
+          "direction": "west",
+          "type": "across way"
+        }
+      ],
+      "features": [
+        {
+          "type": "stained_glass_window",
+          "location": "above altar",
+          "dc": null,
+          "description": "Colored glass window worth 350 gold pieces intact."
+        },
+        {
+          "type": "secret_compartment",
+          "location": "beneath offering box pedestal",
+          "dc": null,
+          "description": "Hidden compartment containing magic potions and a scroll."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "ChapelAltar",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_curate_01",
+          "npc_acolyte_good_01",
+          "npc_acolyte_good_01",
+          "npc_acolyte_good_01"
+        ],
+        "items": [
+          "item_mace_plus_1_curate",
+          "item_snake_staff_01",
+          "item_ring_protection_plus_1_curate",
+          "item_potion_healing_01",
+          "item_potion_esp_01",
+          "item_potion_gaseous_form_01",
+          "item_cleric_scroll_02"
+        ]
+      }
+    },
+    "area_22": {
+      "name": "Inner Gatehouse",
+      "read_aloud": "This stone structure is itself like a small fort. The southern portion is about 15 feet high plus battlement, while the rear rises some 30 feet plus battlement. Arrow slits line the walls of the 20-foot-wide, 10-foot-high passage that slopes upward toward the inner courtyard...",
+      "dm_notes": "No visitor is allowed beyond this point except by invitation or special permit. Six guards are on duty at all times.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "north",
+          "type": "sloping passage to inner bailey"
+        }
+      ],
+      "features": [
+        {
+          "type": "gates",
+          "location": "main passage",
+          "dc": null,
+          "description": "Heavy double-bound iron-spiked gates control access to the inner bailey."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "InnerGatehouse",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_captain_guard_01",
+          "npc_sergeant_guard_01",
+          "npc_inner_gate_guardsman",
+          "npc_inner_gate_guardsman",
+          "npc_inner_gate_guardsman",
+          "npc_inner_gate_guardsman"
+        ],
+        "items": [
+          "item_sword_plus_2_captain_guard",
+          "item_spear_plus_1_captain_guard",
+          "item_gem_dagger_pommel_01",
+          "item_sword_plus_1_sergeant_guard",
+          "item_dagger_plus_1_sergeant_guard",
+          "item_ring_protection_plus_1_sergeant",
+          "item_shield_plus_1_sergeant",
+          "item_potion_healing_sergeant"
+        ]
+      }
+    },
+    "area_23": {
+      "name": "Inner Bailey",
+      "read_aloud": "This entire area is grass-covered, with open ground for drilling, practice, and jousting.",
+      "dm_notes": "Troops drill here regularly, and during daylight hours there will always be a dozen or more soldiers engaged in weapons practice.",
+      "connections": [
+        {
+          "to": "area_22",
+          "direction": "south",
+          "type": "inner gatehouse passage"
+        },
+        {
+          "to": "area_24",
+          "direction": "east",
+          "type": "yard approach"
+        },
+        {
+          "to": "area_25",
+          "direction": "north",
+          "type": "yard approach"
+        },
+        {
+          "to": "area_26",
+          "direction": "west",
+          "type": "yard approach"
+        },
+        {
+          "to": "area_27",
+          "direction": "northwest",
+          "type": "fortress approach"
+        }
+      ],
+      "features": [
+        {
+          "type": "drill_yard",
+          "location": "throughout bailey",
+          "dc": null,
+          "description": "Open training ground used for drilling and practice."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "InnerBaileyDrill",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_24": {
+      "name": "Small Tower",
+      "read_aloud": "This is a typical tower, compact and solid at the base except for a small stair leading upward.",
+      "dm_notes": "The tower houses eight guardsmen in chain mail with crossbows and swords. Two are always on duty atop the tower.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "west",
+          "type": "tower access"
+        }
+      ],
+      "features": [
+        {
+          "type": "watch_post",
+          "location": "tower top",
+          "dc": null,
+          "description": "Two guards remain on active watch at all times."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "SmallWatchTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_small_tower_guard",
+          "npc_small_tower_guard"
+        ],
+        "items": []
+      }
+    },
+    "area_25": {
+      "name": "Guard Tower",
+      "read_aloud": "This 50-foot-high structure rises over the inner bailey, fitted for defense and garrison duty.",
+      "dm_notes": "The tower houses 24 guardsmen. Their commander is a corporal of the guard armed with a sword and dagger +1.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "south",
+          "type": "tower access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "GuardTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_corporal_guard_01",
+          "npc_inner_gate_guardsman",
+          "npc_inner_gate_guardsman"
+        ],
+        "items": [
+          "item_dagger_plus_1_corporal_guard"
+        ]
+      }
+    },
+    "area_26": {
+      "name": "Cavalry Stables",
+      "read_aloud": "These stables house the Keep's war mounts and a few riding horses, all carefully tended and guarded.",
+      "dm_notes": "There are 30 war horses and 1-4 riding horses kept here. Two lackeys tend the animals, and two men-at-arms guard the stables.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "east",
+          "type": "stable access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "CavalryStables",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [
+          "mon_war_horse",
+          "mon_war_horse",
+          "mon_riding_horse"
+        ],
+        "npcs": [
+          "npc_stable_lackey_01",
+          "npc_stable_guard_01"
+        ],
+        "items": []
+      }
+    },
+    "area_27": {
+      "name": "Great Tower",
+      "read_aloud": "This 60-foot tower rises prominently within the inner works, heavily garrisoned and prepared for defense.",
+      "dm_notes": "The tower houses 24 guardsmen: one-third with crossbows, one-third with bows, and one-third with pole arms, along with another corporal.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "southeast",
+          "type": "tower access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "GreatTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_corporal_guard_01",
+          "npc_great_tower_guard",
+          "npc_great_tower_guard"
+        ],
+        "items": []
+      }
+    },
+    "area_28": {
+      "name": "Keep Fortress",
+      "read_aloud": "The fortress itself is massively built in several tiers to withstand attack. A 15-foot-high front section forms the base, flanked by round towers 60 feet high, while the main building rises 30 feet above.",
+      "dm_notes": "Inside are a great hall, cavalry armory, and side chambers. Cellars below contain large provision stores, servant quarters for twenty, a cistern, and a dungeon with four stout cells. During the day the Castellan and his assistants conduct business here.",
+      "connections": [
+        {
+          "to": "area_23",
+          "direction": "southeast",
+          "type": "fortress approach"
+        },
+        {
+          "to": "area_29",
+          "direction": "east",
+          "type": "fortress tower access"
+        },
+        {
+          "to": "area_30",
+          "direction": "north",
+          "type": "central tower access"
+        },
+        {
+          "to": "area_31",
+          "direction": "up",
+          "type": "upper chamber access"
+        }
+      ],
+      "features": [
+        {
+          "type": "great_hall",
+          "location": "main floor",
+          "dc": null,
+          "description": "Audience and administrative chamber of the fortress."
+        },
+        {
+          "type": "dungeon_cells",
+          "location": "cellar",
+          "dc": null,
+          "description": "Dungeon area with four stout cells."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "KeepFortress",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_fortress_guard_crossbow",
+          "npc_fortress_guard_sword",
+          "npc_heavy_cavalry_01",
+          "npc_medium_cavalry_01",
+          "npc_courier_01"
+        ],
+        "items": []
+      }
+    },
+    "area_29": {
+      "name": "Fortress Tower",
+      "read_aloud": "These 40-foot towers with battlements guard the east and west corners of the fortress.",
+      "dm_notes": "The towers are pierced with arrow slits and house fortress men-at-arms.",
+      "connections": [
+        {
+          "to": "area_28",
+          "direction": "west",
+          "type": "tower access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "FortressTower",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_30": {
+      "name": "Central Towers",
+      "read_aloud": "These towers rise 20 feet above the fortress roof, capped with battlements and used both for defense and administration.",
+      "dm_notes": "The upper two stories house men-at-arms. The lower two floors house the Castellan's assistants: a clerical scribe and an elven advisor.",
+      "connections": [
+        {
+          "to": "area_28",
+          "direction": "south",
+          "type": "tower stair access"
+        }
+      ],
+      "features": [],
+      "xr_triggers": {
+        "visual_art_key": "CentralTowers",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_castellan_scribe_01",
+          "npc_castellan_advisor_01",
+          "npc_central_tower_guard_crossbow",
+          "npc_central_tower_guard_sword"
+        ],
+        "items": [
+          "item_gold_holy_symbol_01",
+          "item_hold_person_scroll_01",
+          "item_ring_fire_resistance_01",
+          "item_arrows_plus_1_castellan_advisor",
+          "item_tapestry_500gp_01",
+          "item_jeweled_pendant_1000gp_01",
+          "item_plate_mail_plus_1_advisor"
+        ]
+      }
+    },
+    "area_31": {
+      "name": "Castellan's Chamber",
+      "read_aloud": "This raised portion of the fortress stands above the main roof and is crowned with battlements. Within lies the lavish private chamber of the commander of the Keep.",
+      "dm_notes": "The room is richly furnished. A silver case holds 40 platinum pieces and 12 gems worth 100 gold pieces each. The Castellan is a 6th-level fighter of great bravery and absolute honesty.",
+      "connections": [
+        {
+          "to": "area_28",
+          "direction": "down",
+          "type": "stairs to fortress"
+        }
+      ],
+      "features": [
+        {
+          "type": "treasure_container",
+          "location": "small silver case",
+          "dc": null,
+          "description": "Contains 40 platinum pieces and 12 gems worth 100 gold pieces each."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "CastellansChamber",
+        "mr_environment": "Keep"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_castellan_01"
+        ],
+        "items": [
+          "item_silver_mirror_01",
+          "item_malachite_bowl_01",
+          "item_fox_robe_01",
+          "item_silver_case_01",
+          "item_spear_plus_1_castellan_room",
+          "item_sword_plus_2_castellan",
+          "item_dagger_plus_1_castellan",
+          "item_elven_cloak_01",
+          "item_elven_boots_01",
+          "item_potion_levitation_01",
+          "item_potion_healing_castellan",
+          "item_ring_protection_plus_1_castellan",
+          "item_shield_plus_1_castellan",
+          "item_plate_mail_plus_1_castellan",
+          "item_chain_of_office_01"
+        ]
+      }
+    },
+    "area_32": {
+      "name": "Area Map - Borderlands Wilderness",
+      "read_aloud": "Beyond the Keep lies the wild Borderlands: forests, fens, hidden dangers, and the distant Caves of Chaos.",
+      "dm_notes": "Outdoor camping is generally safe unless the party is within six squares of a numbered encounter area; the nearer they are, the more likely monsters will seek them out. If no guards are posted while camped, monsters surprise automatically.",
+      "connections": [
+        {
+          "to": "area_01",
+          "direction": "east",
+          "type": "road to Keep"
+        },
+        {
+          "to": "area_33",
+          "direction": "marsh",
+          "type": "encounter area"
+        },
+        {
+          "to": "area_34",
+          "direction": "forest",
+          "type": "encounter area"
+        },
+        {
+          "to": "area_35",
+          "direction": "wilderness",
+          "type": "encounter area"
+        },
+        {
+          "to": "area_36",
+          "direction": "forest",
+          "type": "encounter area"
+        }
+      ],
+      "features": [
+        {
+          "type": "camping_rule",
+          "location": "entire area",
+          "dc": null,
+          "description": "Night encounters depend on proximity to numbered encounter areas."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "BorderlandsWilderness",
+        "mr_environment": "Wilderness"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [],
+        "items": []
+      }
+    },
+    "area_33": {
+      "name": "Mound of the Lizard Men",
+      "read_aloud": "The streams and pools of the fens gather around a muddy mound, beneath which lie the burrows and dens of a nocturnal tribe of evil lizard men.",
+      "dm_notes": "The lizard men do not trouble daylight travelers unless the mound itself is approached. Hidden under the egg-nest are coins, a gold ingot, a potion of healing, and a potion of poison.",
+      "connections": [
+        {
+          "to": "area_32",
+          "direction": "out",
+          "type": "fen trail"
+        }
+      ],
+      "features": [
+        {
+          "type": "hidden_treasure",
+          "location": "under egg nest",
+          "dc": null,
+          "description": "112 copper pieces, 186 silver pieces, gold ingot worth 90 gold pieces, potion of healing, and potion of poison."
+        },
+        {
+          "type": "confined_entry_hazard",
+          "location": "lair entrance",
+          "dc": null,
+          "description": "The first person crawling in loses initiative unless probing ahead with a torch."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "LizardMenMound",
+        "mr_environment": "Swamp"
+      },
+      "contents": {
+        "monsters": [
+          "mon_lizard_man_male",
+          "mon_lizard_man_male",
+          "mon_lizard_man_female",
+          "mon_lizard_man_young"
+        ],
+        "npcs": [],
+        "items": [
+          "item_lizardman_necklace_01",
+          "item_gold_ingot_01",
+          "item_potion_healing_lizard_lair",
+          "item_potion_poison_01"
+        ]
+      }
+    },
+    "area_34": {
+      "name": "Spiders' Lair",
+      "read_aloud": "Heavy webs hang among the trees here, stretched between trunks in a dark and silent woodland snare.",
+      "dm_notes": "Two black widow spiders lair here. Beneath a pile of leaves lies the skeleton of a dead elf with a filthy shield that is actually a shield +1.",
+      "connections": [
+        {
+          "to": "area_32",
+          "direction": "out",
+          "type": "forest path"
+        }
+      ],
+      "features": [
+        {
+          "type": "webs",
+          "location": "among the trees",
+          "dc": null,
+          "description": "Spider webs form the heart of the lair."
+        },
+        {
+          "type": "hidden_treasure",
+          "location": "under pile of leaves near skeleton",
+          "dc": null,
+          "description": "A filthy shield that is actually a shield +1 once cleaned."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "SpiderWebLair",
+        "mr_environment": "Forest"
+      },
+      "contents": {
+        "monsters": [
+          "mon_black_widow_spider",
+          "mon_black_widow_spider"
+        ],
+        "npcs": [],
+        "items": [
+          "item_shield_plus_1_filthy_01"
+        ]
+      }
+    },
+    "area_35": {
+      "name": "Raider Camp",
+      "read_aloud": "A rough camp lies hidden here, close enough to watch the Keep yet distant enough to avoid easy discovery.",
+      "dm_notes": "A band of twelve chaotic fighters camps here to spy on the Keep.",
+      "connections": [
+        {
+          "to": "area_32",
+          "direction": "out",
+          "type": "hidden camp trail"
+        }
+      ],
+      "features": [
+        {
+          "type": "camp",
+          "location": "clearing",
+          "dc": null,
+          "description": "Temporary spy camp of chaotic raiders."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "RaiderCamp",
+        "mr_environment": "Forest"
+      },
+      "contents": {
+        "monsters": [],
+        "npcs": [
+          "npc_raider_leader_01",
+          "npc_raider_lieutenant_01",
+          "npc_raider_bowman_01",
+          "npc_raider_spearman_01"
+        ],
+        "items": []
+      }
+    },
+    "area_36": {
+      "name": "The Mad Hermit",
+      "read_aloud": "A great hollow oak stands here in the forest, its hidden entrance concealed by a thick bush. Something feral and watchful lingers nearby.",
+      "dm_notes": "The hermit lives within the hollow oak. Buried under his leaf-bed is a small chest containing coins, a potion of invisibility, and a dagger +1. His pet mountain lion lurks on a limb above and always gets the first attack.",
+      "connections": [
+        {
+          "to": "area_32",
+          "direction": "out",
+          "type": "forest trail"
+        }
+      ],
+      "features": [
+        {
+          "type": "ambush_perch",
+          "location": "oak limb above entrance",
+          "dc": null,
+          "description": "Mountain lion waits above to spring on intruders."
+        }
+      ],
+      "xr_triggers": {
+        "visual_art_key": "MadHermitOak",
+        "mr_environment": "Forest"
+      },
+      "contents": {
+        "monsters": [
+          "mon_mountain_lion_01"
+        ],
+        "npcs": [
+          "npc_mad_hermit_01"
+        ],
+        "items": [
+          "item_potion_invisibility_01",
+          "item_dagger_plus_1_hermit"
+        ]
+      }
+    }
+  }
+}

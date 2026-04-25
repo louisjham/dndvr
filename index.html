@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>MR Dungeon Master | XR Blocks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <link type="text/css" rel="stylesheet" href="https://xrblocks.github.io/css/xr.css" />
+  <script>window.litDisableBundleWarning = true;</script>
+  
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/",
+        "troika-three-text": "https://cdn.jsdelivr.net/gh/protectwise/troika@028b81cf308f0f22e5aa8e78196be56ec1997af5/packages/troika-three-text/src/index.js",
+        "troika-three-utils": "https://cdn.jsdelivr.net/gh/protectwise/troika@v0.52.4/packages/troika-three-utils/src/index.js",
+        "troika-worker-utils": "https://cdn.jsdelivr.net/gh/protectwise/troika@v0.52.4/packages/troika-worker-utils/src/index.js",
+        "bidi-js": "https://esm.sh/bidi-js@%5E1.0.2?target=es2022",
+        "webgl-sdf-generator": "https://esm.sh/webgl-sdf-generator@1.1.1/es2022/webgl-sdf-generator.mjs",
+        "lit": "https://cdn.jsdelivr.net/gh/lit/dist@3/core/lit-core.min.js",
+        "lit/": "https://esm.run/lit@3/",
+        "xrblocks": "https://cdn.jsdelivr.net/npm/xrblocks@0.11.0/build/xrblocks.js",
+        "xrblocks/addons/": "https://cdn.jsdelivr.net/npm/xrblocks@0.11.0/build/addons/",
+        "@google/genai": "https://cdn.jsdelivr.net/npm/@google/genai/+esm"
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #0a0a12;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e8e0d0;
+    }
+
+    /* The xrblocks renderer mounts its <canvas> here */
+    #xr-root {
+      position: fixed;
+      inset: 0;
+    }
+
+    /* Minimal loading overlay shown before XR is ready */
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #1a1030 0%, #0a0a12 70%);
+      z-index: 999;
+      gap: 1.5rem;
+      transition: opacity 0.8s ease;
+    }
+
+    #loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #visual-console {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      width: 400px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.8);
+      color: #0f0;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 10px;
+      z-index: 10000;
+      pointer-events: none;
+      border: 1px solid #0f0;
+      white-space: pre-wrap;
+    }
+
+    .loading-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      background: linear-gradient(135deg, #c8a96e, #e8d0a0, #c8a96e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+
+    .loading-subtitle {
+      font-size: 0.95rem;
+      color: #8878a8;
+      letter-spacing: 0.08em;
+    }
+
+    .spinner {
+      width: 48px; height: 48px;
+      border: 3px solid #2a1a4a;
+      border-top-color: #c8a96e;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- XR canvas mount point -->
+  <div id="xr-root"></div>
+
+  <!-- Loading screen (hidden once XR scene is ready) -->
+  <div id="loading-overlay">
+    <div class="loading-title">⚔ Dungeon Realm</div>
+    <div class="loading-subtitle">Initializing Mixed Reality Engine…</div>
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Visual Console Output -->
+  <div id="visual-console"></div>
+
+  <!-- ─────────────────────────────────────────
+       Main Application Module
+  ────────────────────────────────────────── -->
+  <script type="module">
+    import * as THREE from 'three';
+    import * as xb    from 'xrblocks';
+
+    // ── Utility: hide loading overlay once scene is live ──────────────────
+    function hideLoadingScreen() {
+      const el = document.getElementById('loading-overlay');
+      if (el) el.classList.add('hidden');
+    }
+
+    // ── Visual Console Logger ──────────────────────────────────────────────────
+    (function() {
+      const vc = document.getElementById('visual-console');
+      if (!vc) return;
+      const _log = console.log, _warn = console.warn, _error = console.error;
+      function logToScreen(level, args) {
+        const msg = Array.from(args).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
+        const el = document.createElement('div');
+        el.style.color = level === 'error' ? '#f55' : level === 'warn' ? '#fd0' : '#0f0';
+        el.textContent = `[${level.toUpperCase()}] ${msg}`;
+        vc.appendChild(el);
+        vc.scrollTop = vc.scrollHeight;
+      }
+      console.log = function(...args) { _log.apply(console, args); logToScreen('log', args); };
+      console.warn = function(...args) { _warn.apply(console, args); logToScreen('warn', args); };
+      console.error = function(...args) { _error.apply(console, args); logToScreen('error', args); };
+
+      window.onerror = function(msg, url, lineNo, columnNo, error) {
+        logToScreen('error', [`UNCAUGHT EXCEPTION: ${msg} at ${lineNo}:${columnNo}`, error?.stack || '']);
+        return false;
+      };
+      window.onunhandledrejection = function(event) {
+        logToScreen('error', [`UNHANDLED PROMISE REJECTION:`, event.reason]);
+      };
+    })();
+
+    // ─────────────────────────────────────────────────────────────────────
+    // MODULE DATA
+    // Assembled at runtime from multiple JSON files.
+    // Schema: { module: { metadata:{}, locations:{}, monsters:{}, npcs:{}, items:{}, tables:{} } }
+    // ─────────────────────────────────────────────────────────────────────
+
+    // Legacy stub so nothing below crashes before fetch completes
+    const _STUB = {
+      title:   'The Keep on the Borderlands',
+      edition: 'AD&D 1st Edition (B2)',
+      setting: 'Generic Fantasy — The Realm',
+      opening: 'The party stands before the weathered gates of the Keep at dusk. ' +
+               'Torches flicker along the battlements. A guard calls down: "State your business!"',
+      rules: {
+        morale:      true,
+        encumbrance: true,
+        initiative:  'individual',
+        deathAt:     -10,
+      },
+      // xr_triggers — keys that the AI must emit as [TRIGGER: key] when the
+      // party enters that area. Each key maps to a URL in VISUAL_TRIGGERS.
+      areas: [
+        {
+          id:          'KEEP_GATE',
+          name:        'The Keep — Main Gate',
+          description: 'A heavy iron portcullis guards the entrance. Two guards in chain mail watch the road.',
+          exits:       ['KEEP_TAVERN', 'KEEP_MARKET', 'CAVES_ROAD'],
+          monsters:    [],
+          notes:       'Guards are friendly if party pays the 1gp gate toll.',
+          xr_triggers: { enter: 'KeepGate' },
+        },
+        {
+          id:          'KEEP_TAVERN',
+          name:        'The Travellers\u2019 Inn',
+          description: 'A smoky common room packed with merchants, off-duty soldiers, and shady figures.',
+          exits:       ['KEEP_GATE'],
+          monsters:    [],
+          notes:       'Rooms cost 1gp/night. Rumours available for 1sp each.',
+          xr_triggers: { enter: 'TavernInterior' },
+        },
+        {
+          id:          'CAVES_ROAD',
+          name:        'The Road to the Caves of Chaos',
+          description: 'A muddy track winds into dark forest. Animal bones litter the verge.',
+          exits:       ['KEEP_GATE', 'CAVES_ENTRANCE'],
+          monsters:    [{ name: 'Goblin Patrol', number: '2d4', ac: 6, hd: '1-1', xp: 10 }],
+          notes:       '1-in-6 chance of goblin patrol per turn of travel.',
+          xr_triggers: { enter: 'DarkForestRoad', combat: 'GoblinAmbush' },
+        },
+        {
+          id:          'CAVES_ENTRANCE',
+          name:        'Caves of Chaos — Entrance Ravine',
+          description: 'A jagged ravine opens before you. At least seven cave mouths yawn in the cliff face.',
+          exits:       ['CAVES_ROAD', 'CAVE_GOBLINS', 'CAVE_HOBGOBLINS', 'CAVE_OGRE'],
+          monsters:    [{ name: 'Cave Bear', number: '1', ac: 6, hd: 7, xp: 850 }],
+          notes:       'The cave bear roams the ravine floor at night.',
+          xr_triggers: { enter: 'CavesRavine', combat: 'CaveBearRoar' },
+        },
+        {
+          id:          'CAVE_GOBLINS',
+          name:        'Goblin Lair',
+          description: 'A low, reeking cave lit by guttering torches made of bound rats. Dozens of goblins nest here.',
+          exits:       ['CAVES_ENTRANCE'],
+          monsters:    [
+            { name: 'Goblin Guard', number: '2d6', ac: 6, hd: '1-1', xp: 10 },
+            { name: 'Goblin King',  number: '1',   ac: 5, hd: 3,      xp: 75 },
+          ],
+          treasure:    { gp: '3d6', sp: '10d6', gems: '1d4' },
+          xr_triggers: { enter: 'GoblinLair', combat: 'GoblinKingBattle' },
+        },
+      ],
+      npcs: [
+        { id: 'CASTELLAN', name: 'Lord Castellan Harwick', role: 'Lord of the Keep', attitude: 'neutral', notes: 'Hires adventurers at 5gp/tenday to patrol the caves.' },
+        { id: 'INNKEEPER', name: 'Mendis the Fat',         role: 'Innkeeper',        attitude: 'friendly', notes: 'Source of rumours; secretly fence for goblin goods.' },
+        { id: 'PRIEST',    name: 'Brother Elias',          role: 'Cleric of Law',    attitude: 'helpful',  notes: 'Can cast Cure Light Wounds for a 10gp donation.' },
+      ],
+      treasure: [
+        { id: 'T1', location: 'CAVE_GOBLINS',   contents: '200gp in a locked chest, +1 dagger' },
+        { id: 'T2', location: 'CAVES_ENTRANCE', contents: 'Leather scroll case — Protection from Evil' },
+      ],
+      // ── PASTE YOUR FULL JSON BELOW THIS LINE ────────────────────────────
+    };
+
+    // ─────────────────────────────────────────────────────────────────────
+    // VISUAL_TRIGGERS
+    // Maps every xr_triggers.visual_art_key from keep_on_the_borderlands_master.json
+    // to an image URL. Add or swap URLs freely — unknown keys are silently ignored.
+    // ─────────────────────────────────────────────────────────────────────
+    const VISUAL_TRIGGERS = {
+      // ── Keep approach & gates ────────────────────────────────────────────
+      KeepApproach:      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      MainGateFortress:  'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      GateTower:         'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      InnerGatehouse:    'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      // ── Keep interior ────────────────────────────────────────────────────
+      EntryYard:         'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      KeepStable:        'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Stable_interior.jpg/1280px-Stable_interior.jpg',
+      KeepWarehouse:     'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      BailiffsTower:     'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      PrivateApartments: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      JewelMerchantSuite:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      FalsePriest:       'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      KeepSmithy:        'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Blacksmith_at_work.jpg/1280px-Blacksmith_at_work.jpg',
+      ProvisionerShop:   'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      TraderStore:       'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      BankVault:         'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      WatchTower:        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      FountainSquare:    'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      TravelersInn:      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/A_fantasy_tavern_interior.jpg/1280px-A_fantasy_tavern_interior.jpg',
+      BusyTavern:        'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/A_fantasy_tavern_interior.jpg/1280px-A_fantasy_tavern_interior.jpg',
+      GuildHouse:        'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      ChapelAltar:       'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      // ── Inner bailey ─────────────────────────────────────────────────────
+      InnerBaileyDrill:  'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      SmallWatchTower:   'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      GuardTower:        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      CavalryStables:    'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Stable_interior.jpg/1280px-Stable_interior.jpg',
+      GreatTower:        'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      KeepFortress:      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      FortressTower:     'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      CentralTowers:     'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Conwy_Castle_from_the_north.jpg/1280px-Conwy_Castle_from_the_north.jpg',
+      CastellansChamber: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Carcassonne_-_Lices.jpg/1280px-Carcassonne_-_Lices.jpg',
+      // ── Wilderness & encounters ──────────────────────────────────────────
+      BorderlandsWilderness: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Dark_forest_road.jpg/1280px-Dark_forest_road.jpg',
+      LizardMenMound:    'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Yarrangobilly_Caves_-_Interior.jpg/1280px-Yarrangobilly_Caves_-_Interior.jpg',
+      SpiderWebLair:     'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Dark_forest_road.jpg/1280px-Dark_forest_road.jpg',
+      RaiderCamp:        'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Dark_forest_road.jpg/1280px-Dark_forest_road.jpg',
+      MadHermitOak:      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Dark_forest_road.jpg/1280px-Dark_forest_road.jpg',
+      // ── Add your own keys here ───────────────────────────────────────────
+    };
+
+    // ─────────────────────────────────────────────────────────────────────
+    // DungeonMasterAI
+    //
+    // The root xrblocks Script that drives the entire TTRPG experience.
+    // It owns:
+    //   • Scene lighting (ambient + directional "sun" + point "torch" fill)
+    //   • Spatial UI panels for game state, chat log, and action buttons
+    //   • An AI Dungeon Master powered by xb.core.ai
+    //
+    // Lifecycle hooks provided by xb.Script:
+    //   onInit()   – called once after the XR scene graph is ready
+    //   onUpdate() – called every frame (delta: number in seconds)
+    //   onDestroy()– called on teardown / hot-reload
+    // ─────────────────────────────────────────────────────────────────────
+    class DungeonMasterAI extends xb.Script {
+
+      // ── Internal State ─────────────────────────────────────────────────
+      #scene               = null;  // THREE.Scene reference (from xb.core.scene)
+      #lights              = {};    // Named light objects for easy retrieval
+      #ui                  = {};    // Named SpatialPanel / widget references
+      #ready               = false; // Guard for update loop
+      #isSpeaking          = false; // Voice-input active flag
+
+      // ── Game-Loop State ────────────────────────────────────────────────
+      systemPrompt         = '';    // Base rules/persona prompt (set once at campaign start)
+      #conversationHistory = [];    // [{role:'user'|'model', text:string}, …]
+      #isThinking          = false; // Prevents overlapping AI calls
+      #currentAreaId       = 'area_01'; // Current area key
+      moduleData           = null;      // Multi-file database assembled in onInit
+
+      // ── xb.Script Lifecycle ────────────────────────────────────────────
+
+      /** Called once the XR context and scene graph are initialised. */
+      async onInit() {
+        console.log('[DungeonMasterAI] onInit — building scene…');
+
+        // ── Load module data concurrently ────────────────────────────────
+        const fetchJSON = async (url) => {
+          try {
+            const resp = await fetch(url);
+            if (!resp.ok) return {};
+            const text = await resp.text();
+            if (!text.trim()) return {};
+            return JSON.parse(text.trim().startsWith('{') ? text : '{' + text + '}');
+          } catch (e) {
+            console.error(`[DungeonMasterAI] Failed to load ${url}:`, e);
+            return {};
+          }
+        };
+
+        const [metaData, locData, monData, npcData, itemData, tableData] = await Promise.all([
+          fetchJSON('./metadata.json'),
+          fetchJSON('./locations.json'),
+          fetchJSON('./monsters.json'),
+          fetchJSON('./npcs.json'),
+          fetchJSON('./items.json'),
+          fetchJSON('./tables.json')
+        ]);
+
+        this.moduleData = {
+          module: {
+            metadata: metaData.metadata || { name: 'Unknown Module', description: '', default_mr_environment: 'Keep' },
+            locations: locData.locations || {},
+            monsters: monData.monsters || {},
+            npcs: npcData.npcs || {},
+            items: itemData.items || {},
+            tables: tableData.tables || {}
+          }
+        };
+
+        if (!locData.locations || Object.keys(locData.locations).length === 0) {
+          console.error('[DungeonMasterAI] CRITICAL ERROR: locations.json is missing or contains no "locations" object.');
+        }
+
+        console.log(`[DungeonMasterAI] Multi-file module loaded: ${this.moduleData.module.metadata.name || 'Unknown Module'}`);
+        const name = this.moduleData.module.metadata.name;
+        const locCount = Object.keys(this.moduleData.module.locations).length;
+        console.log(`[DungeonMasterAI] Multi-file module loaded: "${name}" — ${locCount} areas.`);
+
+        // Grab the Three.js scene from xrblocks core
+        this.#scene = xb.core.scene;
+
+        // Build world
+        this.#setupLighting();
+        this.#setupSpatialUI();
+
+        // Mark ready and hide loading screen
+        this.#ready = true;
+        hideLoadingScreen();
+
+        console.log('[DungeonMasterAI] Scene ready ✔');
+      }
+
+      /** Called every frame. delta = seconds since last frame. */
+      onUpdate(delta) {
+        if (!this.#ready) return;
+
+        // Gentle torch flicker on the point light
+        const torch = this.#lights.torch;
+        if (torch) {
+          torch.intensity = 1.4 + Math.sin(Date.now() * 0.003) * 0.15
+                              + (Math.random() - 0.5) * 0.08;
+        }
+
+        // ── Vision Panel fade animation ──────────────────────────────────
+        // Lerps backgroundAlpha toward the fade target each frame.
+        // Speed: ~8× per second — feels like a 120ms cinematic cut-in.
+        const ui = this.#ui;
+        if (ui.visionPanel && ui._visionFadeCurrent !== ui._visionFadeTarget) {
+          const speed   = 8 * delta;
+          const current = ui._visionFadeCurrent;
+          const target  = ui._visionFadeTarget;
+          const next    = Math.abs(target - current) < 0.005
+            ? target
+            : current + (target - current) * Math.min(speed, 1);
+          ui._visionFadeCurrent          = next;
+          ui.visionPanel.backgroundAlpha = next;
+        }
+      }
+
+      /** Called on teardown — clean up GPU resources here. */
+      onDestroy() {
+        Object.values(this.#lights).forEach(l => this.#scene?.remove(l));
+        console.log('[DungeonMasterAI] destroyed.');
+      }
+
+      // ── Private: Lighting Setup ────────────────────────────────────────
+
+      /**
+       * Creates a three-layer lighting rig appropriate for a dungeon:
+       *   1. Ambient  – low-level cold fill (moonlight seeping through cracks)
+       *   2. Directional – the primary "world" light (muted torchlight from above)
+       *   3. PointLight   – a warm flickering torch at table-height
+       */
+      #setupLighting() {
+        // 1. Ambient — keeps shadows from going pure black
+        const ambient = new THREE.AmbientLight(
+          new THREE.Color('#1a1228'), // deep violet-black
+          0.35                        // low intensity — moody dungeon feel
+        );
+        this.#scene.add(ambient);
+        this.#lights.ambient = ambient;
+
+        // 2. Directional — casts soft shadows from above-front
+        const sun = new THREE.DirectionalLight(
+          new THREE.Color('#ffd080'), // warm candlelight
+          0.8
+        );
+        sun.position.set(3, 8, 5);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(1024, 1024);
+        sun.shadow.camera.near = 0.5;
+        sun.shadow.camera.far  = 50;
+        this.#scene.add(sun);
+        this.#lights.sun = sun;
+
+        // 3. Point — the "torch on the wall" fill light
+        const torch = new THREE.PointLight(
+          new THREE.Color('#ff8830'), // orange-amber flame
+          1.4,  // intensity (animated in onUpdate)
+          12,   // distance falloff
+          1.5   // physical falloff exponent
+        );
+        torch.position.set(-2, 2.5, -1);
+        this.#scene.add(torch);
+        this.#lights.torch = torch;
+
+        console.log('[DungeonMasterAI] Lighting rig created: ambient + directional + torch point.');
+      }
+
+      // ── Private: Spatial UI Setup ──────────────────────────────────────
+
+      /**
+       * Builds the DM Screen — a single SpatialPanel floating in front of the
+       * user that contains four vertical regions:
+       *
+       *   ┌─────────────────────────────────┐
+       *   │  TITLE ROW                      │  Always visible
+       *   ├─────────────────────────────────┤
+       *   │  MAIN MENU GRID                 │  Visible on load
+       *   │    [Start The Keep on the…]     │
+       *   ├─────────────────────────────────┤
+       *   │  STORY UI GRID        (hidden)  │  Shown after campaign starts
+       *   │    ScrollingTroikaTextView       │
+       *   │    [Choice A] [Choice B] [Choice C]│
+       *   ├─────────────────────────────────┤
+       *   │  GLOBAL ACTION ROW              │  Always visible
+       *   │    [🎙 Hold to Speak]           │
+       *   └─────────────────────────────────┘
+       */
+      #setupSpatialUI() {
+        // ── Root Panel ────────────────────────────────────────────────
+        // Positioned directly in front of the user at comfortable reading
+        // distance (z = -1.8) and eye height (y = 1.5).
+        const dmScreen = new xb.SpatialPanel({
+          width:           0.7,
+          height:          0.9,
+          backgroundColor: 0x1a0004,   // deep crimson-black
+          backgroundAlpha: 0.92,
+          cornerRadius:    0.018,
+          border:          { color: 0x6b0010, width: 2 },
+        });
+        dmScreen.position.set(0, 1.5, -1.8);
+        this.#ui.dmScreen = dmScreen;
+
+        // Root grid — single column, stacks all regions top-to-bottom
+        const root = dmScreen.addGrid({ rows: 'auto', padding: 0.014 });
+
+        // ── 1. Title Row ───────────────────────────────────────────────
+        root.addRow({ id: 'row-title', justify: 'center', padding: 0.01 })
+          .addText({
+            text:     '⚔  DUNGEON MASTER  ⚔',
+            id:       'dm-title',
+            fontSize: 0.036,
+            color:    0xc8a050,      // antique gold
+            bold:     true,
+          });
+
+        // ── 2. Main Menu Grid ──────────────────────────────────────────
+        // Shown initially. Hidden once a campaign is started.
+        const menuGrid = root.addGrid({
+          id:      'grid-main-menu',
+          visible: true,
+          padding: 0.02,
+          gap:     0.014,
+        });
+
+        menuGrid.addRow({ justify: 'center' })
+          .addText({
+            text:     'Choose your adventure…',
+            fontSize: 0.022,
+            color:    0xa08878,
+            italic:   true,
+          });
+
+        menuGrid.addRow({ justify: 'center' })
+          .addTextButton({
+            text:    '📜  Start The Keep on the Borderlands',
+            id:      'btn-start-campaign',
+            fontSize: 0.024,
+            onPress: () => this.#handleStartCampaign(),
+          });
+
+        this.#ui.menuGrid = menuGrid;
+
+        // ── 3. Story UI Grid ───────────────────────────────────────────
+        // Hidden at start; revealed by #showStoryUI().
+        const storyGrid = root.addGrid({
+          id:      'grid-story',
+          visible: false,
+          padding: 0.016,
+          gap:     0.012,
+          flex:    1,          // take up remaining vertical space
+        });
+
+        // 3a. Narrative text — scrollable Troika-powered text view
+        //     ScrollingTroikaTextView renders rich, wrapping, GPU-accelerated
+        //     text inside the spatial panel with vertical scroll support.
+        const narrativeView = storyGrid.addRow({ flex: 1 })
+          .add(new xb.ScrollingTroikaTextView({
+            id:          'narrative-view',
+            width:       0.64,
+            height:      0.42,
+            fontSize:    0.020,
+            color:       0xe8dcc8,
+            lineHeight:  1.55,
+            padding:     0.012,
+            text:        '',           // populated by #setNarrative()
+            scrollBar:   true,
+          }));
+        this.#ui.narrativeView = narrativeView;
+
+        // 3b. Choice buttons sub-grid — 3 buttons hidden until AI provides
+        //     choices; revealed by #setChoices().
+        const choiceGrid = storyGrid.addRow({ justify: 'stretch', gap: 0.01 })
+          .addGrid({
+            id:      'grid-choices',
+            columns: 3,
+            visible: false,     // hidden until choices are ready
+          });
+        this.#ui.choiceGrid = choiceGrid;
+
+        // Allocate 3 reusable choice button slots
+        this.#ui.choiceButtons = [0, 1, 2].map(i =>
+          choiceGrid.addRow().addTextButton({
+            id:      `btn-choice-${i}`,
+            text:    '',
+            visible: false,
+            onPress: () => this.#handleChoiceSelected(i),
+          })
+        );
+
+        this.#ui.storyGrid = storyGrid;
+
+        // ── 4. Global Action Row ───────────────────────────────────────
+        // Always visible at the bottom of the panel.
+        root.addRow({ id: 'row-global-actions', justify: 'center', padding: 0.012 })
+          .addTextButton({
+            text:       '🎙  Hold to Speak',
+            id:         'btn-speak',
+            fontSize:   0.022,
+            color:      0xffffff,
+            onPressStart: () => this.#handleSpeakStart(),
+            onPressEnd:   () => this.#handleSpeakEnd(),
+          });
+
+        console.log('[DungeonMasterAI] DM Screen built — main menu visible, story UI hidden.');
+
+        // Add the main screen to the xrblocks script hierarchy so it updates
+        this.add(this.#ui.dmScreen);
+
+        // ── 5. Side Vision Panel ───────────────────────────────────────
+        this.#setupVisionPanel();
+      }
+
+      /**
+       * Builds the Side Vision Panel — a SpatialPanel to the LEFT of the
+       * DM Screen that displays location art triggered by [TRIGGER: key] tags
+       * in the AI's responses.
+       *
+       * Layout:  (0.55 × 0.65 m, positioned at x = -0.85 relative to user)
+       *
+       *   ┌───────────────────────────┐
+       *   │  🎨  SCENE VISION         │  title
+       *   ├───────────────────────────┤
+       *   │  [image fills this area]  │  addImage widget — swapped on trigger
+       *   ├───────────────────────────┤
+       *   │  Location caption text    │  updated alongside image
+       *   └───────────────────────────┘
+       *
+       * Fade-in is driven by animating panel.backgroundAlpha 0 → 0.92
+       * across ~20 frames in onUpdate() via a stored animation target.
+       */
+      #setupVisionPanel() {
+        const visionPanel = new xb.SpatialPanel({
+          width:           0.55,
+          height:          0.65,
+          backgroundColor: 0x0d0008,
+          backgroundAlpha: 0,          // starts transparent; fades in on first trigger
+          cornerRadius:    0.016,
+          border:          { color: 0x3a0030, width: 2 },
+        });
+        // Positioned left of the DM screen at the same depth
+        visionPanel.position.set(-0.72, 1.5, -1.8);
+        this.#ui.visionPanel = visionPanel;
+
+        const vGrid = visionPanel.addGrid({ rows: 'auto', padding: 0.012 });
+
+        // Title
+        vGrid.addRow({ justify: 'center' })
+          .addText({
+            text:     '🎨  Scene Vision',
+            id:       'vision-title',
+            fontSize: 0.024,
+            color:    0xb090d0,
+            bold:     true,
+          });
+
+        // Image slot — replaced each time a trigger fires
+        const imageRow = vGrid.addRow({ justify: 'center', flex: 1 });
+        // Placeholder addImage call; src swapped by #fireVisualTrigger()
+        const imageWidget = imageRow.addImage({
+          id:     'vision-image',
+          src:    '',          // empty until first trigger
+          width:  0.50,
+          height: 0.44,
+          fit:    'cover',
+          cornerRadius: 0.010,
+        });
+        this.#ui.visionImage = imageWidget;
+
+        // Caption
+        const captionWidget = vGrid.addRow({ justify: 'center' })
+          .addText({
+            id:       'vision-caption',
+            text:     'Awaiting first scene…',
+            fontSize: 0.016,
+            color:    0x907880,
+            italic:   true,
+          });
+        this.#ui.visionCaption = captionWidget;
+
+        // Animation state — fade target drives the alpha lerp in onUpdate()
+        this.#ui._visionFadeTarget  = 0;     // 0 = hidden, 0.92 = fully visible
+        this.#ui._visionFadeCurrent = 0;
+
+        // Add the vision panel to the xrblocks script hierarchy so it updates
+        this.add(this.#ui.visionPanel);
+
+        console.log('[DungeonMasterAI] Side Vision Panel created.');
+      }
+
+      // ── Game Loop ──────────────────────────────────────────────────────
+
+      /**
+       * The central game-loop method. All player actions (button presses,
+       * voice input, typed text) funnel through here.
+       *
+       * Flow:
+       *   1. Guard against overlapping calls (#isThinking)
+       *   2. Append player text to #conversationHistory
+       *   3. Render the player's action in the narrative view
+       *   4. Lock UI (hide choices, show thinking indicator)
+       *   5. Call AI with systemPrompt + full history
+       *   6. Append AI response to history
+       *   7. Parse narrative + choices from response
+       *   8. Update ScrollingTroikaTextView + choice buttons
+       *   9. Unlock UI
+       *
+       * @param {string} playerText — The player's action or spoken input.
+       */
+      async submitAction(playerText) {
+        if (this.#isThinking) {
+          console.warn('[DungeonMasterAI] Ignoring submitAction — AI is still thinking.');
+          return;
+        }
+        if (!playerText?.trim()) return;
+
+        this.#isThinking = true;
+
+        // ── 1. Record player turn ────────────────────────────────────────
+        this.#conversationHistory.push({ role: 'user', text: playerText.trim() });
+
+        // ── 2. Show player action in narrative ───────────────────────────
+        this.#setNarrative(`> ${playerText.trim()}`);
+        this.#setChoices([]);   // hide buttons while waiting
+        this.#setThinkingIndicator(true);
+
+        // ── 3. Build parts array: system prompt + room context + history ─
+        const roomCtx = this.buildCurrentRoomContext();
+        const parts = [
+          { text: this.systemPrompt },
+          { text: roomCtx },
+          ...this.#conversationHistory.map(turn => ({
+            text: `${turn.role === 'user' ? 'PLAYER' : 'DM'}: ${turn.text}`,
+          })),
+        ];
+
+        // ── 4. Query the AI ──────────────────────────────────────────────
+        let raw = '';
+        try {
+          const response = await xb.core.ai.query({ type: 'multiPart', parts });
+          raw = response?.text?.trim() ?? '';
+          if (!raw) raw = '…the Dungeon Master consults his notes in silence.';
+        } catch (err) {
+          console.error('[DungeonMasterAI] AI call failed:', err);
+          raw = '⚠ A rift in the Astral Plane disrupts the DM\'s thoughts. Try again.';
+        }
+
+        // ── 5. Record model turn ─────────────────────────────────────────
+        this.#conversationHistory.push({ role: 'model', text: raw });
+
+        // ── 6. Check for room transition ─────────────────────────────────
+        // Catch [TRANSITION: area_XX] optionally followed by punctuation
+        const transRegex = /\[TRANSITION:\s*([A-Za-z0-9_]+)\s*\][.,!?]*/i;
+        const transMatch = raw.match(transRegex);
+        if (transMatch) {
+          const newAreaId = transMatch[1].trim();
+          // Strip the tag from raw before displaying to the user
+          raw = raw.replace(transRegex, '').trim();
+          this.#handleTransition(newAreaId);
+        }
+
+        // ── 7. Parse and render ──────────────────────────────────────────
+        this.#parseAndRender(raw);
+
+        // ── 8. Unlock ────────────────────────────────────────────────────
+        this.#setThinkingIndicator(false);
+        this.#isThinking = false;
+      }
+
+      /**
+       * buildCurrentRoomContext
+       *
+       * Looks up the current area in MODULE_DB and resolves every monster,
+       * NPC, and item ID against the loaded databases with defensive null checks.
+       */
+      buildCurrentRoomContext() {
+        const locations = this.moduleData?.module?.locations ?? {};
+        const area      = locations[this.#currentAreaId];
+
+        if (!area) {
+          return `[CURRENT ROOM: ${this.#currentAreaId} — area data not found]`;
+        }
+
+        const lines = [];
+        lines.push(`══ CURRENT LOCATION: [${this.#currentAreaId}] ${area.name} ══`);
+
+        if (area.read_aloud) {
+          lines.push(`Read-Aloud Text: "${area.read_aloud}"`);
+        }
+        if (area.dm_notes) {
+          lines.push(`DM Notes: ${area.dm_notes}`);
+        }
+
+        if (area.connections?.length) {
+          const exits = area.connections.map(c =>
+            `${c.direction} → ${c.to} (${c.type})`
+          ).join(', ');
+          lines.push(`Exits: ${exits}`);
+        }
+
+        if (area.features?.length) {
+          lines.push('Features:');
+          area.features.forEach(f => {
+            lines.push(`  [${f.type}] at ${f.location}: ${f.description}`);
+          });
+        }
+
+        if (area.xr_triggers?.visual_art_key) {
+          lines.push(`XR Visual Key: ${area.xr_triggers.visual_art_key}`);
+        }
+
+        // ── Resolve Monsters ─────────────────────────────────────────────
+        const monsterIds = area.contents?.monsters ?? [];
+        if (monsterIds.length) {
+          lines.push('\nMONSTERS IN THIS ROOM:');
+          const counts = {};
+          monsterIds.forEach(id => { counts[id] = (counts[id] ?? 0) + 1; });
+          Object.entries(counts).forEach(([id, count]) => {
+            const m = this.moduleData?.module?.monsters?.[id];
+            if (m) {
+              const s = m.stats ?? {};
+              lines.push(
+                `  × ${count}  ${m.name ?? 'Unknown'} [ID: ${id}]` +
+                `  HP:${s.hp ?? '?'}  AC:${s.ac ?? '?'}  MV:${s.mv ?? '?'}  HD:${s.hd ?? '?'}` +
+                `  Atk:${m.attacks ?? '?'}  Dmg:${m.damage ?? '?'}` +
+                (m.behavior ? `  — ${m.behavior}` : '')
+              );
+            } else {
+              lines.push(`  × ${count}  [ID: ${id}] — [Data missing for this entity]`);
+            }
+          });
+        }
+
+        // ── Resolve NPCs ─────────────────────────────────────────────────
+        const npcIds = area.contents?.npcs ?? [];
+        if (npcIds.length) {
+          lines.push('\nNPCs IN THIS ROOM:');
+          const counts = {};
+          npcIds.forEach(id => { counts[id] = (counts[id] ?? 0) + 1; });
+          Object.entries(counts).forEach(([id, count]) => {
+            const n = this.moduleData?.module?.npcs?.[id];
+            if (n) {
+              const s = n.stats ?? {};
+              lines.push(
+                `  × ${count}  ${n.name ?? 'Unknown'} [ID: ${id}]` +
+                `  HP:${s.hp ?? '?'}  AC:${s.ac ?? '?'}` +
+                (n.behavior ? `  — ${n.behavior}` : '')
+              );
+            } else {
+              lines.push(`  × ${count}  [ID: ${id}] — [Data missing for this entity]`);
+            }
+          });
+        }
+
+        // ── Resolve Items ────────────────────────────────────────────────
+        const itemIds = area.contents?.items ?? [];
+        if (itemIds.length) {
+          lines.push('\nITEMS IN THIS ROOM:');
+          itemIds.forEach(id => {
+            const i = this.moduleData?.module?.items?.[id];
+            if (i) {
+              lines.push(
+                `  × 1  ${i.name ?? 'Unknown'} [ID: ${id}]` +
+                (i.location_in_room ? `  — Location: ${i.location_in_room}` : '') +
+                (i.magical ? `  (Magical)` : '')
+              );
+            } else {
+              lines.push(`  × 1  [ID: ${id}] — [Data missing for this entity]`);
+            }
+          });
+        }
+
+        lines.push('══ END CURRENT LOCATION ══');
+        return lines.join('\n');
+      }
+
+      /**
+       * #handleTransition
+       *
+       * Updates the current area ID and fires the visual trigger.
+       */
+      #handleTransition(newAreaId) {
+        const locations = this.moduleData?.module?.locations ?? {};
+        if (!locations[newAreaId]) {
+          console.warn(`[Transition] Unknown area "${newAreaId}" — ignoring.`);
+          return;
+        }
+
+        const prevId = this.#currentAreaId;
+        this.#currentAreaId = newAreaId;
+
+        const area   = locations[newAreaId];
+        const xrKey  = area.xr_triggers?.visual_art_key;
+        console.log(`[Transition] ${prevId} → ${newAreaId} (${area.name})${xrKey ? ` XR:${xrKey}` : ''}`);
+
+        if (xrKey) this.#fireVisualTrigger(xrKey);
+      }
+
+      /**
+       * Parses the raw AI string into a narrative block and up to 3 choices.
+       *
+       * Expected AI output format (enforced by systemPrompt):
+       *   <Narrative text — one or more paragraphs>
+       *   <choice 1> | <choice 2> | <choice 3>
+       *
+       * The choices line is identified as the LAST line containing two '|'
+       * characters, so the AI may freely use '|' elsewhere.
+       *
+       * @param {string} raw
+       */
+      #parseAndRender(raw) {
+        // ── Step 0: extract and strip any [TRIGGER: key] tag ────────────
+        // The AI may prepend exactly one trigger tag when entering a new area.
+        // Format: [TRIGGER: SomeKey]  (whitespace around key is tolerated)
+        const TRIGGER_RE  = /\[TRIGGER:\s*([A-Za-z0-9_]+)\s*\]/;
+        const triggerMatch = raw.match(TRIGGER_RE);
+        if (triggerMatch) {
+          const key = triggerMatch[1].trim();
+          // Strip the tag from raw before further parsing
+          raw = raw.replace(TRIGGER_RE, '').trim();
+          // Fire async — doesn't block narrative rendering
+          this.#fireVisualTrigger(key);
+        }
+
+        // ── Step 1: parse narrative + choices ────────────────────────────
+        const lines    = raw.split('\n').map(l => l.trim()).filter(Boolean);
+        let choiceLine = null;
+        let lastIdx    = -1;
+
+        // Find the last line that looks like "A | B | C"
+        lines.forEach((line, idx) => {
+          const parts = line.split('|');
+          if (parts.length === 3 && parts.every(p => p.trim().length > 0)) {
+            choiceLine = parts.map(p => p.trim());
+            lastIdx    = idx;
+          }
+        });
+
+        if (choiceLine && lastIdx !== -1) {
+          const narrativeLines = lines.slice(0, lastIdx);
+          const narrative      = narrativeLines.join('\n');
+          this.#setNarrative(narrative);
+          this.#setChoices(choiceLine);
+        } else {
+          // Fallback — no parseable choices; display everything as narrative
+          this.#setNarrative(raw.trim());
+          this.#setChoices([]);
+        }
+      }
+
+      /**
+       * Shows or hides a 'Thinking…' indicator in the narrative view.
+       * We prepend/remove a spinner line from the text widget.
+       * @param {boolean} active
+       */
+      #setThinkingIndicator(active) {
+        const view = this.#ui.narrativeView;
+        if (!view) return;
+        if (active) {
+          // Tag the view so we can strip the indicator on next render
+          view._thinkingLine = '\n⏳ Dungeon Master is thinking…';
+          view.text = (view.text ?? '') + view._thinkingLine;
+          view.scrollToEnd?.();
+        } else if (view._thinkingLine) {
+          view.text = (view.text ?? '').replace(view._thinkingLine, '');
+          view._thinkingLine = null;
+        }
+      }
+
+      // ── Private: UI State Transitions ─────────────────────────────────
+
+      /**
+       * Fires a visual trigger: looks up the key in VISUAL_TRIGGERS,
+       * swaps the Side Vision Panel image, updates the caption, and
+       * starts the fade-in animation.
+       *
+       * If the key is not in the dictionary the call is silently ignored
+       * so missing art never breaks the game loop.
+       *
+       * @param {string} key — The xr_trigger key extracted from [TRIGGER: key]
+       */
+      #fireVisualTrigger(key) {
+        const url = VISUAL_TRIGGERS[key];
+        if (!url) {
+          console.warn(`[XR Trigger] Unknown key "${key}" — no image mapped.`);
+          return;
+        }
+
+        console.log(`[XR Trigger] Firing: ${key} → ${url}`);
+
+        // Swap image src on the existing widget
+        if (this.#ui.visionImage) {
+          this.#ui.visionImage.src = url;
+        }
+
+        // Update caption with the human-readable key (spaced from camelCase)
+        if (this.#ui.visionCaption) {
+          // CamelCase → "Camel Case" for display
+          const label = key.replace(/([A-Z])/g, ' $1').trim();
+          this.#ui.visionCaption.text = label;
+        }
+
+        // Trigger fade-in animation (driven by onUpdate)
+        this.#fadeInVisionPanel();
+      }
+
+      /**
+       * Initiates the fade-in sequence for the Vision Panel.
+       * Sets the target alpha to 0.92; onUpdate() lerps toward it each frame.
+       * Called a second time on subsequent triggers to flash-refresh the panel.
+       */
+      #fadeInVisionPanel() {
+        // Briefly dip alpha to 0.3 to create a perceptible cross-fade effect
+        // when the image changes (even if panel was already visible)
+        this.#ui._visionFadeCurrent = Math.min(this.#ui._visionFadeCurrent ?? 0, 0.3);
+        this.#ui._visionFadeTarget  = 0.92;
+      }
+
+      /**
+       * Hides the main menu grid and reveals the story UI grid.
+       * Called once a campaign is started.
+       */
+      #showStoryUI() {
+        if (this.#ui.menuGrid)  this.#ui.menuGrid.visible  = false;
+        if (this.#ui.storyGrid) this.#ui.storyGrid.visible = true;
+        console.log('[DungeonMasterAI] Switched to Story UI.');
+      }
+
+      /**
+       * Pushes narrative text into the ScrollingTroikaTextView.
+       * Appends with a newline separator if text already exists.
+       *
+       * @param {string} text — The narration to display.
+       */
+      #setNarrative(text) {
+        const view = this.#ui.narrativeView;
+        if (!view) return;
+        const current = view.text ?? '';
+        view.text = current ? `${current}\n\n${text}` : text;
+        view.scrollToEnd?.();   // auto-scroll to latest narration
+        console.log('[DM Narrative]:', text);
+      }
+
+      /**
+       * Populates and reveals the three choice buttons.
+       * Pass an empty array (or fewer than 3 items) to hide unused slots.
+       *
+       * @param {string[]} choices — Up to 3 option labels.
+       */
+      #setChoices(choices = []) {
+        const buttons  = this.#ui.choiceButtons ?? [];
+        const grid     = this.#ui.choiceGrid;
+        const hasAny   = choices.length > 0;
+
+        buttons.forEach((btn, i) => {
+          const label = choices[i];
+          btn.visible = !!label;
+          btn.text    = label ?? '';
+        });
+
+        if (grid) grid.visible = hasAny;
+      }
+
+      // ── Private: Button Handlers ───────────────────────────────────────
+
+      /**
+       * Fires when the player presses 'Start The Keep on the Borderlands'.
+       *
+       * 1. Assembles this.systemPrompt from MODULE_DB — this is injected as
+       *    the first part of every AI call for the rest of the session.
+       * 2. Resets conversation history.
+       * 3. Transitions to the Story UI.
+       * 4. Calls submitAction() with the opening player action so the AI
+       *    narrates the first scene immediately.
+       */
+      async #handleStartCampaign() {
+        const meta = this.moduleData?.module?.metadata || {};
+
+        // ── Base system prompt — rules and persona ONLY ──────────────────
+        // No area data goes here. The current room's full data is injected
+        // fresh every turn by buildCurrentRoomContext(), so the AI always
+        // has complete, untruncated stat blocks for exactly where the party is.
+        this.systemPrompt = [
+          `You are the Dungeon Master running "${meta.name}".`,
+          `Setting: ${meta.description}`,
+          '',
+          'STRICT RULES:',
+          '1. Stay 100% faithful to the CURRENT LOCATION data injected with each turn.',
+          '2. Use AD&D 1st Edition rules (AC descends, THAC0, saving throws by class/level).',
+          '3. Be vivid, atmospheric, and concise — 3 to 5 sentences per narration.',
+          '4. ALWAYS end your response with EXACTLY 3 player choices on ONE line,',
+          '   separated by " | " — no labels. Example:',
+          '   Search the room | Attack the guard | Flee through the door',
+          '5. Never break character. Never reveal you are an AI.',
+          '6. Track HP, gold, and inventory faithfully.',
+          '',
+          'MIXED REALITY TRIGGERS:',
+          '  When you describe the party entering a NEW location, you MUST:',
+          '  (a) Prepend [TRIGGER: <XR_KEY>] on its own line at the VERY START of your',
+          '      response. The XR_KEY is listed in the current room data as "XR Visual Key".',
+          '      Example: [TRIGGER: BusyTavern]',
+          '  (b) Append [TRANSITION: <area_id>] at the VERY END of your response.',
+          '      The area_id is the destination id listed in the Exits, e.g. area_19.',
+          '      Example: [TRANSITION: area_19]',
+          '  Emit ONE of each tag per response. Do not include them in your narrative text.',
+        ].join('\n');
+
+        // ── Reset game state ─────────────────────────────────────────────
+        this.#conversationHistory = [];
+        this.#currentAreaId       = 'area_01';
+
+        // ── Fire initial visual trigger for starting area ─────────────────
+        const startArea = this.moduleData?.module?.locations?.['area_01'];
+        if (!startArea) {
+          console.error('[DungeonMasterAI] CRITICAL ERROR: Cannot start campaign. area_01 is missing from locations data!');
+          return;
+        }
+
+        if (startArea?.xr_triggers?.visual_art_key) {
+          this.#fireVisualTrigger(startArea.xr_triggers.visual_art_key);
+        }
+
+        // ── Transition UI ────────────────────────────────────────────────
+        this.#showStoryUI();
+
+        // ── Kick off the first scene ─────────────────────────────────────
+        const opening = startArea?.read_aloud ??
+          'The party arrives at the Keep on the Borderlands, ready to seek their fortune.';
+        await this.submitAction(
+          `The adventure begins. ${opening} Describe the opening scene vividly and present the party's first choices.`
+        );
+      }
+
+      /**
+       * Fires when a player taps one of the three choice buttons.
+       * Simply forwards the button label text into the game loop.
+       *
+       * @param {number} index — 0, 1, or 2
+       */
+      async #handleChoiceSelected(index) {
+        const btn = this.#ui.choiceButtons?.[index];
+        if (!btn?.text || !btn.visible) return;
+        await this.submitAction(btn.text);
+      }
+
+      /**
+       * Called when the player starts holding the Speak button.
+       * In a full implementation this would start WebXR microphone capture.
+       */
+      #handleSpeakStart() {
+        this.#isSpeaking = true;
+        console.log('[DungeonMasterAI] Voice input started…');
+        // TODO: xb.core.speech.startListening()
+      }
+
+      /**
+       * Called when the player releases the Speak button.
+       * In a full implementation this sends the captured audio to the AI.
+       */
+      #handleSpeakEnd() {
+        if (!this.#isSpeaking) return;
+        this.#isSpeaking = false;
+        console.log('[DungeonMasterAI] Voice input ended — processing…');
+        // TODO: const transcript = await xb.core.speech.stopListening();
+        //       const response   = await this.#askDM(transcript);
+        //       this.#parseAndDisplayResponse(response);
+      }
+    }
+
+    // ── Bootstrap ─────────────────────────────────────────────────────────
+    // Register our script with xrblocks and initialise the XR runtime.
+    xb.add(new DungeonMasterAI());
+    xb.init(new xb.Options());
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,760 @@
+{
+"monsters": {
+    "mon_light_horse": {
+        "name": "Light Horse",
+        "stats": {
+            "hp": "8",
+            "ac": 7,
+            "mv": "240'",
+            "hd": "2"
+        },
+        "attacks": "2",
+        "damage": "1-4/1-4",
+        "behavior": "Stable animal kept within the common stable."
+    },
+    "mon_draft_horse": {
+        "name": "Draft Horse",
+        "stats": {
+            "hp": "9",
+            "ac": 7,
+            "mv": "240'",
+            "hd": "2+1"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Working animal kept within the common stable."
+    },
+    "mon_huge_dog": {
+        "name": "Huge Dog",
+        "stats": {
+            "hp": "12",
+            "ac": 6,
+            "mv": "60'",
+            "hd": "3"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Trained to kill on command and defend the merchant and guards."
+    },
+    "mon_pit_viper": {
+        "name": "Pit Viper",
+        "stats": {
+            "hp": "5",
+            "ac": 6,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-4 plus poison",
+        "behavior": "Venomous snake kept within trapped bank vault compartment."
+    },
+    "mon_war_horse": {
+        "name": "War Horse",
+        "stats": {
+            "hp": "11",
+            "ac": 7,
+            "mv": "240'",
+            "hd": "3"
+        },
+        "attacks": "2",
+        "damage": "1-6/1-6",
+        "behavior": "Military war mount kept in the cavalry stables."
+    },
+    "mon_riding_horse": {
+        "name": "Riding Horse",
+        "stats": {
+            "hp": "8",
+            "ac": 7,
+            "mv": "240'",
+            "hd": "2"
+        },
+        "attacks": "2",
+        "damage": "1-4/1-4",
+        "behavior": "Ordinary riding mount kept in the cavalry stables."
+    },
+    "mon_lizard_man_male": {
+        "name": "Lizard Man",
+        "stats": {
+            "hp": "2d8+1",
+            "ac": 5,
+            "mv": "20'",
+            "hd": "2+1"
+        },
+        "attacks": "1",
+        "damage": "2-7",
+        "behavior": "Nocturnal fen-dweller that attacks intruders approaching the mound."
+    },
+    "mon_lizard_man_female": {
+        "name": "Lizard Man Female",
+        "stats": {
+            "hp": "1d8+1",
+            "ac": 5,
+            "mv": "20'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "2-7",
+        "behavior": "Defends the brood chamber inside the mound lair."
+    },
+    "mon_lizard_man_young": {
+        "name": "Lizard Man Young",
+        "stats": {
+            "hp": "1",
+            "ac": 5,
+            "mv": "20'",
+            "hd": "0"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Noncombatant brood young within the lair."
+    },
+    "mon_black_widow_spider": {
+        "name": "Black Widow Spider",
+        "stats": {
+            "hp": "3d8",
+            "ac": 6,
+            "mv": "20' / 40' in web",
+            "hd": "3*"
+        },
+        "attacks": "1",
+        "damage": "2-12 plus poison",
+        "behavior": "Web-dwelling predator that ambushes prey in the forest."
+    },
+    "mon_mountain_lion_01": {
+        "name": "Mountain Lion",
+        "stats": {
+            "hp": "15",
+            "ac": 6,
+            "mv": "50'",
+            "hd": "3+2"
+        },
+        "attacks": "3",
+        "damage": "1-3/1-3/1-6",
+        "behavior": "The Mad Hermit's pet. Always attacks first and prefers to leap from above onto prey."
+    },
+    "mon_kobold_01": {
+        "name": "Kobold",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1/2"
+        },
+        "attacks": "1",
+        "damage": "1-4",
+        "behavior": "Cowardly tribal humanoid. Guards lair passages, uses traps, and warns deeper chambers if able."
+    },
+    "mon_large_kobold_guard_01": {
+        "name": "Large Kobold Guard",
+        "stats": {
+            "hp": "5",
+            "ac": 5,
+            "mv": "40'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Large armored kobold sentry using bows from cover, then hand axe in close combat."
+    },
+    "mon_kobold_chieftain_01": {
+        "name": "Kobold Chieftain",
+        "stats": {
+            "hp": "8",
+            "ac": 5,
+            "mv": "40'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "2-8",
+        "behavior": "Dominant kobold leader armed with a battle axe and defended by females."
+    },
+    "mon_kobold_female_01": {
+        "name": "Female Kobold",
+        "stats": {
+            "hp": "2",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1/2"
+        },
+        "attacks": "1",
+        "damage": "1-3",
+        "behavior": "Adult kobold female who fights in defense of the lair when necessary."
+    },
+    "mon_kobold_young_01": {
+        "name": "Kobold Young",
+        "stats": {
+            "hp": "1",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "0"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Noncombatant kobold young."
+    },
+    "mon_giant_rat_01": {
+        "name": "Giant Rat",
+        "stats": {
+            "hp": "2",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1/2"
+        },
+        "attacks": "1",
+        "damage": "1-3 plus disease",
+        "behavior": "Aggressive scavenger infesting the kobold garbage chamber."
+    },
+    "mon_orc_01": {
+        "name": "Orc",
+        "stats": {
+            "hp": "5",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Aggressive tribal humanoid guarding and defending the lair."
+    },
+    "mon_orc_female_01": {
+        "name": "Female Orc",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Adult female orc dwelling in the common room."
+    },
+    "mon_orc_young_01": {
+        "name": "Orc Young",
+        "stats": {
+            "hp": "1",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "0"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Noncombatant orc child."
+    },
+    "mon_orc_leader_b_01": {
+        "name": "Orc Leader",
+        "stats": {
+            "hp": "15",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "4"
+        },
+        "attacks": "1",
+        "damage": "3-8",
+        "behavior": "Strong and skilled orc chieftain who may flee through a secret door to seek help from a rival tribe if near death."
+    },
+    "mon_orc_fighting_female_01": {
+        "name": "Female Orc Fighter",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "30'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Mate of the orc leader who fights as a male in defense of the chief."
+    },
+    "mon_giant_centipede_01": {
+        "name": "Giant Centipede",
+        "stats": {
+            "hp": "2",
+            "ac": 9,
+            "mv": "20'",
+            "hd": "1/4"
+        },
+        "attacks": "1",
+        "damage": "illness",
+        "behavior": "Vermin nesting under hidden pouches in the forgotten room."
+    },
+    "mon_orc_shield_sword_01": {
+        "name": "Orc",
+        "stats": {
+            "hp": "3",
+            "ac": 6,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Shield-bearing tribal orc defending the lair."
+    },
+    "mon_orc_crossbow_01": {
+        "name": "Orc Crossbowman",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1 or 1/2 for crossbow",
+        "damage": "1-6",
+        "behavior": "Orc warrior stationed in the common hall, able to reinforce the entrance."
+    },
+    "mon_orc_guard_chain_01": {
+        "name": "Orc Guard",
+        "stats": {
+            "hp": "6",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Always-alert chain-mailed door guard who cannot be surprised."
+    },
+    "mon_orc_leader_c_01": {
+        "name": "Orc Leader",
+        "stats": {
+            "hp": "16",
+            "ac": 2,
+            "mv": "30'",
+            "hd": "3"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Very large orc chieftain in plate mail who can throw his magic hand axe and still attack normally."
+    },
+    "mon_orc_mate_c_01": {
+        "name": "Orc Leader's Mate",
+        "stats": {
+            "hp": "5",
+            "ac": 7,
+            "mv": "30'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Companion of the orc leader who fights as a male orc."
+    },
+    "mon_goblin_wandering_01": {
+        "name": "Goblin",
+        "stats": {
+            "hp": "3",
+            "ac": 6,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Patrolling goblin messenger who raises the alarm with cries of 'BREE-YARK!'"
+    },
+    "mon_goblin_guard_01": {
+        "name": "Goblin Guard",
+        "stats": {
+            "hp": "3",
+            "ac": 6,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Alert goblin sentry armed with multiple spears."
+    },
+    "mon_goblin_male_01": {
+        "name": "Goblin",
+        "stats": {
+            "hp": "3",
+            "ac": 6,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Male goblin inhabitant of the common room."
+    },
+    "mon_goblin_female_01": {
+        "name": "Female Goblin",
+        "stats": {
+            "hp": "2",
+            "ac": 7,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1",
+        "damage": "1-4",
+        "behavior": "Adult female goblin. Fights only if hard pressed."
+    },
+    "mon_goblin_young_01": {
+        "name": "Goblin Young",
+        "stats": {
+            "hp": "1",
+            "ac": 7,
+            "mv": "20'",
+            "hd": "0"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Noncombatant goblin child."
+    },
+    "mon_goblin_crossbow_guard_01": {
+        "name": "Goblin Crossbow Guard",
+        "stats": {
+            "hp": "4",
+            "ac": 6,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1 or 1/2 for crossbow",
+        "damage": "1-6",
+        "behavior": "Guards storage and chieftain areas."
+    },
+    "mon_goblin_chief_01": {
+        "name": "Goblin Chieftain",
+        "stats": {
+            "hp": "12",
+            "ac": 4,
+            "mv": "20'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Commands the goblin tribe, has better armor and uses a bow if there is time."
+    },
+    "mon_goblin_bodyguard_01": {
+        "name": "Goblin Bodyguard",
+        "stats": {
+            "hp": "7",
+            "ac": 5,
+            "mv": "20'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Tougher goblin dedicated to protecting the chieftain."
+    },
+    "mon_goblin_fighting_female_01": {
+        "name": "Fighting Female Goblin",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "20'",
+            "hd": "1-1"
+        },
+        "attacks": "1",
+        "damage": "1-4",
+        "behavior": "Fights alongside males if the chieftain's room is attacked."
+    },
+    "mon_ogre_mercenary_01": {
+        "name": "Ogre",
+        "stats": {
+            "hp": "21",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "4+1"
+        },
+        "attacks": "1",
+        "damage": "1-10",
+        "behavior": "Mercenary who will take bribes. Sleeps on a bearskin bed."
+    },
+    "mon_hobgoblin_male_01": {
+        "name": "Hobgoblin",
+        "stats": {
+            "hp": "5",
+            "ac": 6,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Disciplined hobgoblin warrior, battle-ready and aggressive in defense of the lair."
+    },
+    "mon_hobgoblin_female_01": {
+        "name": "Female Hobgoblin",
+        "stats": {
+            "hp": "4",
+            "ac": 7,
+            "mv": "30'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Adult female hobgoblin that will fight when needed and serve as messenger in alerts."
+    },
+    "mon_hobgoblin_young_01": {
+        "name": "Hobgoblin Young",
+        "stats": {
+            "hp": "1",
+            "ac": 7,
+            "mv": "30'",
+            "hd": "0"
+        },
+        "attacks": "0",
+        "damage": "",
+        "behavior": "Noncombatant hobgoblin young."
+    },
+    "mon_large_hobgoblin_guard_01": {
+        "name": "Large Hobgoblin Guard",
+        "stats": {
+            "hp": "8",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "2+1"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Oversized brutal hobgoblin jailer guarding the torture chamber."
+    },
+    "mon_large_hobgoblin_whip_guard_01": {
+        "name": "Large Hobgoblin Whip Guard",
+        "stats": {
+            "hp": "10",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "2+1"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Jailer wielding whip and sword; uses the whip to stun enemies before close combat."
+    },
+    "mon_orc_prisoner_01": {
+        "name": "Orc Prisoner",
+        "stats": {
+            "hp": "4",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Chained captive who will gladly fight goblins and hobgoblins if armed, but escapes at the first opportunity."
+    },
+    "mon_crazy_gnoll_prisoner_01": {
+        "name": "Crazy Gnoll Prisoner",
+        "stats": {
+            "hp": "9",
+            "ac": 9,
+            "mv": "30'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Weakened but insane captive who attacks his rescuers if freed."
+    },
+    "mon_hobgoblin_crossbow_guard_01": {
+        "name": "Hobgoblin Crossbow Guard",
+        "stats": {
+            "hp": "6",
+            "ac": 7,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1 or 1/2 for crossbows",
+        "damage": "1-6",
+        "behavior": "Guard armed for ranged attack first, then switches to melee weapon."
+    },
+    "mon_hobgoblin_chain_guard_01": {
+        "name": "Hobgoblin Chain Guard",
+        "stats": {
+            "hp": "6",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Better-armored hobgoblin sentry defending the armory and chief's approach."
+    },
+    "mon_hobgoblin_chief_01": {
+        "name": "Hobgoblin Chief",
+        "stats": {
+            "hp": "22",
+            "ac": 2,
+            "mv": "30'",
+            "hd": "5"
+        },
+        "attacks": "1",
+        "damage": "3-10",
+        "behavior": "Powerful hobgoblin chief who fights fiercely but will flee through a secret route if defeat seems certain."
+    },
+    "mon_hobgoblin_elite_female_01": {
+        "name": "Elite Female Hobgoblin",
+        "stats": {
+            "hp": "6",
+            "ac": 6,
+            "mv": "30'",
+            "hd": "1+1"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Large female hobgoblin as dangerous as a male warrior and fiercely loyal to the chief."
+    },
+    "mon_giant_rat_02": {
+        "name": "Giant Rat",
+        "stats": {
+            "hp": "2",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1/2"
+        },
+        "attacks": "1",
+        "damage": "1-3 plus disease",
+        "behavior": "Scavenging vermin drawn by noise and carrion."
+    },
+    "mon_gray_ooze_01": {
+        "name": "Gray Ooze",
+        "stats": {
+            "hp": "15",
+            "ac": 8,
+            "mv": "3'",
+            "hd": "3*"
+        },
+        "attacks": "1",
+        "damage": "1-8 first round, then 2-16; destroys armor",
+        "behavior": "Nearly invisible damp-surface predator clinging to pool edges and ceiling."
+    },
+    "mon_owlbear_01": {
+        "name": "Owlbear",
+        "stats": {
+            "hp": "30",
+            "ac": 5,
+            "mv": "40'",
+            "hd": "5"
+        },
+        "attacks": "3",
+        "damage": "1-8/1-8/1-8",
+        "behavior": "Savage den predator that charges out roaring if disturbed."
+    },
+    "mon_bugbear_01": {
+        "name": "Bugbear",
+        "stats": {
+            "hp": "11",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "3+1"
+        },
+        "attacks": "1",
+        "damage": "2-8",
+        "behavior": "Strong and cunning humanoid that uses deception and ambush rather than brute force alone."
+    },
+    "mon_bugbear_chieftain_01": {
+        "name": "Bugbear Chieftain",
+        "stats": {
+            "hp": "18",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "4+1"
+        },
+        "attacks": "1",
+        "damage": "3-12",
+        "behavior": "Exceptionally tough bugbear leader who fights like an ogre and uses his chamber's secret route if desperate."
+    },
+    "mon_bugbear_female_01": {
+        "name": "Female Bugbear",
+        "stats": {
+            "hp": "12",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "3+1"
+        },
+        "attacks": "1",
+        "damage": "2-8",
+        "behavior": "Strong female bugbear defending the chief and chamber."
+    },
+    "mon_shrine_zombie_guard_01": {
+        "name": "Zombie Guard",
+        "stats": {
+            "hp": "8",
+            "ac": 8,
+            "mv": "40'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Temple undead guard in red and black livery. Wears amulet of protection from turning and investigates noise."
+    },
+    "mon_shrine_skeleton_01": {
+        "name": "Skeleton",
+        "stats": {
+            "hp": "3",
+            "ac": 7,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Dormant throne guardian that animates only when the dais or chair is disturbed."
+    },
+    "mon_shrine_skeleton_mail_01": {
+        "name": "Skeleton Warrior",
+        "stats": {
+            "hp": "3",
+            "ac": 6,
+            "mv": "40'",
+            "hd": "1"
+        },
+        "attacks": "1",
+        "damage": "1-6",
+        "behavior": "Undead temple warrior in chain mail and shield, turned as if a zombie."
+    },
+    "mon_shrine_zombie_mail_01": {
+        "name": "Zombie Warrior",
+        "stats": {
+            "hp": "8",
+            "ac": 5,
+            "mv": "40'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Heavy undead temple warrior in chain mail, turned as if a ghoul."
+    },
+    "mon_zombie_plate_guard_01": {
+        "name": "Plate Zombie Guard",
+        "stats": {
+            "hp": "13",
+            "ac": 2,
+            "mv": "30'",
+            "hd": "2"
+        },
+        "attacks": "1",
+        "damage": "1-8",
+        "behavior": "Special undead bodyguard in plate and shield serving the evil priest."
+    },
+    "mon_wight_crypt_01": {
+        "name": "Wight",
+        "stats": {
+            "hp": "13",
+            "ac": 5,
+            "mv": "30'",
+            "hd": "3*"
+        },
+        "attacks": "1",
+        "damage": "drain one level",
+        "behavior": "Undead crypt guardian awakened from the sixth tomb opened."
+    },
+    "mon_gelatinous_cube_01": {
+        "name": "Gelatinous Cube",
+        "stats": {
+            "hp": "22",
+            "ac": 8,
+            "mv": "20'",
+            "hd": "4*"
+        },
+        "attacks": "1",
+        "damage": "2-8 plus paralyzation",
+        "behavior": "Slow dungeon scavenger that slides into the storage chamber and blocks escape."
+    },
+    "mon_medusa_01": {
+        "name": "Medusa",
+        "stats": {
+            "hp": "20",
+            "ac": 8,
+            "mv": "30'",
+            "hd": "4**"
+        },
+        "attacks": "1",
+        "damage": "1-6 plus poison",
+        "behavior": "Captured medusa who deceives would-be rescuers, promising aid before trying to petrify them."
+    }
+}
+}

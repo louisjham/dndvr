@@ -1,0 +1,969 @@
+{
+    "items": {
+        "item_trade_goods_01": {
+            "name": "Stored Trade Goods",
+            "location_in_room": "common warehouse",
+            "magical": false
+        },
+        "item_sword_plus_1_bailiff": {
+            "name": "Sword +1",
+            "location_in_room": "carried by the bailiff",
+            "magical": true
+        },
+        "item_plate_mail_plus_1_bailiff": {
+            "name": "Plate Mail +1",
+            "location_in_room": "worn by the bailiff",
+            "magical": true
+        },
+        "item_magic_arrows_01": {
+            "name": "3 Arrows +1",
+            "location_in_room": "among quiver of 20 arrows hanging on the bailiff's wall",
+            "magical": true
+        },
+        "item_jeweled_inkpot": {
+            "name": "Jeweled Ink Pot",
+            "location_in_room": "on the scribe's table in plain sight",
+            "magical": false
+        },
+        "item_locked_iron_box_01": {
+            "name": "Locked Iron Box",
+            "location_in_room": "merchant's room",
+            "magical": false
+        },
+        "item_merchant_gems_01": {
+            "name": "10 Hidden Gems",
+            "location_in_room": "secreted in the merchant's belt",
+            "magical": false
+        },
+        "item_wifes_jewelry_01": {
+            "name": "Jeweled Bracelet, Necklace, and Earrings",
+            "location_in_room": "worn by the merchant's wife",
+            "magical": false
+        },
+        "item_plate_mail_plus_1_priest": {
+            "name": "Plate Mail +1",
+            "location_in_room": "worn by the priest",
+            "magical": true
+        },
+        "item_shield_plus_1_priest": {
+            "name": "Shield +1",
+            "location_in_room": "carried by the priest",
+            "magical": true
+        },
+        "item_mace_plus_1_priest": {
+            "name": "Mace +1",
+            "location_in_room": "carried by the priest",
+            "magical": true
+        },
+        "item_cleric_scroll_01": {
+            "name": "Cleric Scroll",
+            "location_in_room": "carried by the priest",
+            "magical": true
+        },
+        "item_bribe_sack_01": {
+            "name": "Hidden Bribe Sack",
+            "location_in_room": "hidden in the priest's chair",
+            "magical": false
+        },
+        "item_sword_shop_01": {
+            "name": "Sword",
+            "location_in_room": "smithy shop",
+            "magical": false
+        },
+        "item_sword_shop_02": {
+            "name": "Sword",
+            "location_in_room": "smithy shop",
+            "magical": false
+        },
+        "item_mace_shop_01": {
+            "name": "Mace",
+            "location_in_room": "smithy shop",
+            "magical": false
+        },
+        "item_chain_mail_shop_01": {
+            "name": "Man-Sized Chain Mail",
+            "location_in_room": "smithy shop",
+            "magical": false
+        },
+        "item_spear_shop_01": {
+            "name": "Finished Spear",
+            "location_in_room": "smithy shop",
+            "magical": false
+        },
+        "item_shop_shield_01": {
+            "name": "Shield",
+            "location_in_room": "provisioner shop",
+            "magical": false
+        },
+        "item_carved_ivory_tusk": {
+            "name": "Carved Ivory Tusk",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_silver_cup": {
+            "name": "Silver Cup",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_crystal_decanter": {
+            "name": "Crystal Decanter",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_jade_ring": {
+            "name": "Jade Ring",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_jeweled_dagger_scabbard": {
+            "name": "Dagger with Jeweled Scabbard",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_fur_trimmed_cape": {
+            "name": "Fur-Trimmed Cape",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_blank_vellum_book": {
+            "name": "Blank Vellum Book",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_gold_silver_belt": {
+            "name": "Gold and Silver Belt",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_thiefs_tools_01": {
+            "name": "Set of Thief's Tools",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_iron_box_secret_lock": {
+            "name": "Iron Box with Secret Lock",
+            "location_in_room": "bank display",
+            "magical": false
+        },
+        "item_vault_compartment_02": {
+            "name": "Vault Treasure #2",
+            "location_in_room": "bank vault compartment #2",
+            "magical": false
+        },
+        "item_vault_compartment_03": {
+            "name": "Gold Altar Service Set",
+            "location_in_room": "bank vault compartment #3",
+            "magical": false
+        },
+        "item_vault_compartment_07": {
+            "name": "Mixed Coin Hoard",
+            "location_in_room": "bank vault compartment #7",
+            "magical": false
+        },
+        "item_vault_compartment_10": {
+            "name": "Alabaster and Gold Statue",
+            "location_in_room": "bank vault compartment #10",
+            "magical": false
+        },
+        "item_vault_compartment_11": {
+            "name": "Gem Cache",
+            "location_in_room": "bank vault compartment #11",
+            "magical": false
+        },
+        "item_vault_compartment_12": {
+            "name": "Sack of Platinum and Electrum",
+            "location_in_room": "bank vault compartment #12",
+            "magical": false
+        },
+        "item_silver_flagon_tankard": {
+            "name": "Silver Flagon and Tankard",
+            "location_in_room": "captain's quarters",
+            "magical": false
+        },
+        "item_mace_plus_1_curate": {
+            "name": "Mace +1",
+            "location_in_room": "carried by the Curate",
+            "magical": true
+        },
+        "item_snake_staff_01": {
+            "name": "Snake Staff",
+            "location_in_room": "carried by the Curate",
+            "magical": true
+        },
+        "item_ring_protection_plus_1_curate": {
+            "name": "Ring of Protection +1",
+            "location_in_room": "worn by the Curate",
+            "magical": true
+        },
+        "item_potion_healing_01": {
+            "name": "Potion of Healing",
+            "location_in_room": "secret compartment beneath offering box pedestal",
+            "magical": true
+        },
+        "item_potion_esp_01": {
+            "name": "Potion of ESP",
+            "location_in_room": "secret compartment beneath offering box pedestal",
+            "magical": true
+        },
+        "item_potion_gaseous_form_01": {
+            "name": "Potion of Gaseous Form",
+            "location_in_room": "secret compartment beneath offering box pedestal",
+            "magical": true
+        },
+        "item_cleric_scroll_02": {
+            "name": "Cleric Scroll",
+            "location_in_room": "secret compartment beneath offering box pedestal",
+            "magical": true
+        },
+        "item_sword_plus_2_captain_guard": {
+            "name": "Sword +2",
+            "location_in_room": "carried by the Captain of the Guard",
+            "magical": true
+        },
+        "item_spear_plus_1_captain_guard": {
+            "name": "Spear +1",
+            "location_in_room": "carried by the Captain of the Guard",
+            "magical": true
+        },
+        "item_gem_dagger_pommel_01": {
+            "name": "Gem in Dagger Pommel",
+            "location_in_room": "set in the Captain's dagger pommel",
+            "magical": false
+        },
+        "item_sword_plus_1_sergeant_guard": {
+            "name": "Sword +1",
+            "location_in_room": "carried by the Sergeant of the Guard",
+            "magical": true
+        },
+        "item_dagger_plus_1_sergeant_guard": {
+            "name": "Dagger +1",
+            "location_in_room": "carried by the Sergeant of the Guard",
+            "magical": true
+        },
+        "item_ring_protection_plus_1_sergeant": {
+            "name": "Ring of Protection +1",
+            "location_in_room": "worn by the Sergeant of the Guard",
+            "magical": true
+        },
+        "item_shield_plus_1_sergeant": {
+            "name": "Shield +1",
+            "location_in_room": "used by the Sergeant of the Guard",
+            "magical": true
+        },
+        "item_potion_healing_sergeant": {
+            "name": "Potion of Healing",
+            "location_in_room": "in a chest under a spare cape in the Sergeant's room",
+            "magical": true
+        },
+        "item_dagger_plus_1_corporal_guard": {
+            "name": "Dagger +1",
+            "location_in_room": "carried by the Corporal of the Guard",
+            "magical": true
+        },
+        "item_gold_holy_symbol_01": {
+            "name": "Gold Holy Symbol",
+            "location_in_room": "scribe's chamber in the central towers",
+            "magical": false
+        },
+        "item_hold_person_scroll_01": {
+            "name": "Scroll of Hold Person",
+            "location_in_room": "carried by the Castellan's scribe",
+            "magical": true
+        },
+        "item_ring_fire_resistance_01": {
+            "name": "Ring of Fire Resistance",
+            "location_in_room": "worn by the Castellan's advisor",
+            "magical": true
+        },
+        "item_arrows_plus_1_castellan_advisor": {
+            "name": "10 Arrows +1",
+            "location_in_room": "carried by the Castellan's advisor",
+            "magical": true
+        },
+        "item_tapestry_500gp_01": {
+            "name": "Valuable Tapestry",
+            "location_in_room": "advisor's chamber",
+            "magical": false
+        },
+        "item_jeweled_pendant_1000gp_01": {
+            "name": "Jeweled Pendant",
+            "location_in_room": "worn by the Castellan's advisor",
+            "magical": false
+        },
+        "item_plate_mail_plus_1_advisor": {
+            "name": "Plate Mail +1",
+            "location_in_room": "worn by the Castellan's advisor",
+            "magical": true
+        },
+        "item_silver_mirror_01": {
+            "name": "Silver Mirror",
+            "location_in_room": "on the wall in the Castellan's chamber",
+            "magical": false
+        },
+        "item_malachite_bowl_01": {
+            "name": "Malachite Bowl",
+            "location_in_room": "on a table in the Castellan's chamber",
+            "magical": false
+        },
+        "item_fox_robe_01": {
+            "name": "Fox Robe",
+            "location_in_room": "in the Castellan's armoire",
+            "magical": false
+        },
+        "item_silver_case_01": {
+            "name": "Silver Case",
+            "location_in_room": "Castellan's chamber",
+            "magical": false
+        },
+        "item_spear_plus_1_castellan_room": {
+            "name": "Spear +1",
+            "location_in_room": "on the wall by the door in the Castellan's chamber",
+            "magical": true
+        },
+        "item_sword_plus_2_castellan": {
+            "name": "Sword +2",
+            "location_in_room": "carried by the Castellan",
+            "magical": true
+        },
+        "item_dagger_plus_1_castellan": {
+            "name": "Dagger +1",
+            "location_in_room": "carried by the Castellan",
+            "magical": true
+        },
+        "item_elven_cloak_01": {
+            "name": "Elven Cloak",
+            "location_in_room": "worn by the Castellan",
+            "magical": true
+        },
+        "item_elven_boots_01": {
+            "name": "Elven Boots",
+            "location_in_room": "worn by the Castellan",
+            "magical": true
+        },
+        "item_potion_levitation_01": {
+            "name": "Potion of Levitation",
+            "location_in_room": "carried by the Castellan",
+            "magical": true
+        },
+        "item_potion_healing_castellan": {
+            "name": "Potion of Healing",
+            "location_in_room": "carried by the Castellan",
+            "magical": true
+        },
+        "item_ring_protection_plus_1_castellan": {
+            "name": "Ring of Protection +1",
+            "location_in_room": "worn by the Castellan",
+            "magical": true
+        },
+        "item_shield_plus_1_castellan": {
+            "name": "Shield +1",
+            "location_in_room": "used by the Castellan",
+            "magical": true
+        },
+        "item_plate_mail_plus_1_castellan": {
+            "name": "Plate Mail +1",
+            "location_in_room": "worn by the Castellan",
+            "magical": true
+        },
+        "item_chain_of_office_01": {
+            "name": "Silver Chain of Office with Gems",
+            "location_in_room": "worn by the Castellan",
+            "magical": false
+        },
+        "item_lizardman_necklace_01": {
+            "name": "Necklace",
+            "location_in_room": "worn by the largest male lizard man",
+            "magical": false
+        },
+        "item_gold_ingot_01": {
+            "name": "Gold Ingot",
+            "location_in_room": "hidden under the lizard men egg nest",
+            "magical": false
+        },
+        "item_potion_healing_lizard_lair": {
+            "name": "Potion of Healing",
+            "location_in_room": "hidden under the lizard men egg nest",
+            "magical": true
+        },
+        "item_potion_poison_01": {
+            "name": "Potion of Poison",
+            "location_in_room": "hidden under the lizard men egg nest",
+            "magical": true
+        },
+        "item_shield_plus_1_filthy_01": {
+            "name": "Shield +1",
+            "location_in_room": "under leaves near elf skeleton in spider lair",
+            "magical": true
+        },
+        "item_potion_invisibility_01": {
+            "name": "Potion of Invisibility",
+            "location_in_room": "buried chest under the Mad Hermit's leaf-bed",
+            "magical": true
+        },
+        "item_dagger_plus_1_hermit": {
+            "name": "Dagger +1",
+            "location_in_room": "buried chest under the Mad Hermit's leaf-bed",
+            "magical": true
+        },
+        "item_planks_kobold_pit_01": {
+            "name": "Pit Crossing Planks",
+            "location_in_room": "stored in the kobold guard room",
+            "magical": false
+        },
+        "item_key_food_storage_01": {
+            "name": "Food Storage Key",
+            "location_in_room": "carried by the kobold chieftain",
+            "magical": false
+        },
+        "item_golden_chain_gem_01": {
+            "name": "Golden Chain with Large Gem",
+            "location_in_room": "around the kobold chieftain's neck",
+            "magical": false
+        },
+        "item_hidden_gold_blanket_01": {
+            "name": "50 Hidden Gold Pieces",
+            "location_in_room": "sewn into the hem of an old blanket",
+            "magical": false
+        },
+        "item_locked_chest_kobold_01": {
+            "name": "Locked Kobold Chest",
+            "location_in_room": "kobold chieftain's room",
+            "magical": false
+        },
+        "item_silk_piece_01": {
+            "name": "Piece of Silk",
+            "location_in_room": "hidden among cloth scraps in the kobold common chamber",
+            "magical": false
+        },
+        "item_orc_shield_01": {
+            "name": "Orc Shield",
+            "location_in_room": "orc armory",
+            "magical": false
+        },
+        "item_orc_spear_01": {
+            "name": "Orc Spear",
+            "location_in_room": "orc armory",
+            "magical": false
+        },
+        "item_orc_battle_axe_01": {
+            "name": "Orc Battle Axe",
+            "location_in_room": "orc armory",
+            "magical": false
+        },
+        "item_orc_crossbow_01": {
+            "name": "Orc Crossbow",
+            "location_in_room": "orc armory",
+            "magical": false
+        },
+        "item_orc_bolts_60_01": {
+            "name": "60 Crossbow Bolts",
+            "location_in_room": "orc armory",
+            "magical": false
+        },
+        "item_shield_plus_1_orc_leader_b": {
+            "name": "Shield +1",
+            "location_in_room": "used by the orc leader",
+            "magical": true
+        },
+        "item_mace_orc_leader_b": {
+            "name": "Mace",
+            "location_in_room": "carried by the orc leader",
+            "magical": false
+        },
+        "item_gem_ring_orc_leader_b": {
+            "name": "Gem Ring",
+            "location_in_room": "worn by the orc leader",
+            "magical": false
+        },
+        "item_chain_mail_mansized_01": {
+            "name": "Man-Sized Chain Mail",
+            "location_in_room": "orc leader's treasure alcove",
+            "magical": false
+        },
+        "item_chain_mail_dwarfsized_01": {
+            "name": "Dwarf-Sized Chain Mail",
+            "location_in_room": "orc leader's treasure alcove",
+            "magical": false
+        },
+        "item_orc_sword_01": {
+            "name": "Orc Sword",
+            "location_in_room": "orc armory/treasure alcove",
+            "magical": false
+        },
+        "item_locked_iron_chest_orc_01": {
+            "name": "Locked Iron Chest",
+            "location_in_room": "orc leader's treasure alcove",
+            "magical": false
+        },
+        "item_potion_healing_orc_alcove": {
+            "name": "Potion of Healing",
+            "location_in_room": "orc leader's treasure alcove",
+            "magical": true
+        },
+        "item_fireball_scroll_01": {
+            "name": "Scroll of Fireball",
+            "location_in_room": "orc leader's treasure alcove",
+            "magical": true
+        },
+        "item_bow_forgotten_room_01": {
+            "name": "Bow",
+            "location_in_room": "forgotten room",
+            "magical": false
+        },
+        "item_quiver_20_arrows_forgotten_room_01": {
+            "name": "Quiver of 20 Arrows",
+            "location_in_room": "forgotten room",
+            "magical": false
+        },
+        "item_dagger_forgotten_room_01": {
+            "name": "Dagger",
+            "location_in_room": "forgotten room",
+            "magical": false
+        },
+        "item_hidden_pouch_forgotten_room_01": {
+            "name": "Hidden Pouch with Gem and Coins",
+            "location_in_room": "forgotten room under stagnant water bucket",
+            "magical": false
+        },
+        "item_hidden_pouch_forgotten_room_02": {
+            "name": "Hidden Pouch with Gem and Coins",
+            "location_in_room": "forgotten room under stagnant water bucket",
+            "magical": false
+        },
+        "item_wine_barrel_quality_01": {
+            "name": "Barrel of Quality Wine",
+            "location_in_room": "orc leader's room C",
+            "magical": false
+        },
+        "item_hand_axe_plus_1_orc_leader_c": {
+            "name": "Hand Axe +1",
+            "location_in_room": "carried by orc leader C",
+            "magical": true
+        },
+        "item_silver_belt_gold_buckle_01": {
+            "name": "Silver Belt with Gold Buckle",
+            "location_in_room": "worn by orc leader C",
+            "magical": false
+        },
+        "item_sword_pommel_gem_01": {
+            "name": "Gem set in Sword Pommel",
+            "location_in_room": "carried by orc leader C",
+            "magical": false
+        },
+        "item_ivory_bracelet_01": {
+            "name": "Ivory Bracelet",
+            "location_in_room": "worn by orc leader C's mate",
+            "magical": false
+        },
+        "item_rope_of_climbing_01": {
+            "name": "Rope of Climbing",
+            "location_in_room": "tying shut a sack of platinum in orc leader C's room",
+            "magical": true
+        },
+        "item_platinum_sack_01": {
+            "name": "Sack of 50 Platinum Pieces",
+            "location_in_room": "orc leader C's room",
+            "magical": false
+        },
+        "item_copper_bowl_chased_silver_01": {
+            "name": "Copper Bowl Chased with Silver",
+            "location_in_room": "orc leader C's room",
+            "magical": false
+        },
+        "item_spear_barrel_60_01": {
+            "name": "Barrel of 60 Spears",
+            "location_in_room": "goblin guard chamber",
+            "magical": false
+        },
+        "item_water_keg_01": {
+            "name": "Keg of Water",
+            "location_in_room": "goblin guard chamber",
+            "magical": false
+        },
+        "item_goblin_ogre_bribe_01": {
+            "name": "Sack of 250 Gold Pieces (Ogre Bribe)",
+            "location_in_room": "hidden in water barrel in goblin guard chamber",
+            "magical": false
+        },
+        "item_silver_cup_goblin_chief_01": {
+            "name": "Silver Cup",
+            "location_in_room": "under the goblin chief's bed",
+            "magical": false
+        },
+        "item_tapestry_goblin_01": {
+            "name": "Valuable Tapestry",
+            "location_in_room": "secret drawer under bench in goblin chief's room",
+            "magical": false
+        },
+        "item_pewter_bowl_coins_01": {
+            "name": "Pewter Bowl with Coins",
+            "location_in_room": "goblin chief's room",
+            "magical": false
+        },
+        "item_ogre_sack_01": {
+            "name": "Ogre's Treasure Sack",
+            "location_in_room": "ogre cave",
+            "magical": false
+        },
+        "item_keg_brandy_01": {
+            "name": "Keg of Brandy",
+            "location_in_room": "ogre cave",
+            "magical": false
+        },
+        "item_arrows_plus_1_ogre_01": {
+            "name": "6 Arrows +1",
+            "location_in_room": "hidden under old bones in ogre cave",
+            "magical": true
+        },
+        "item_potion_invisibility_ogre_01": {
+            "name": "Potion of Invisibility",
+            "location_in_room": "hidden under old bones in ogre cave",
+            "magical": true
+        },
+        "item_cleric_scroll_ogre_01": {
+            "name": "Cleric Scroll",
+            "location_in_room": "hidden under old bones in ogre cave",
+            "magical": true
+        },
+        "item_pewter_dishes_01": {
+            "name": "Set of Pewter Dishes",
+            "location_in_room": "head table in the hobgoblin common chamber",
+            "magical": false
+        },
+        "item_plate_mail_human_01": {
+            "name": "Man-Sized Plate Mail",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_plate_mail_dwarf_01": {
+            "name": "Dwarf-Sized Plate Mail",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_chain_mail_human_01": {
+            "name": "Man-Sized Chain Mail",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_chain_mail_elf_01": {
+            "name": "Elf-Sized Chain Mail",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_leather_armor_human_01": {
+            "name": "Man-Sized Leather Armor",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_shield_hobgoblin_01": {
+            "name": "Shield",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_dagger_hobgoblin_01": {
+            "name": "Dagger",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_battle_axe_hobgoblin_01": {
+            "name": "Battle Axe",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_mace_hobgoblin_01": {
+            "name": "Mace",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_sword_hobgoblin_01": {
+            "name": "Sword",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_short_bow_hobgoblin_01": {
+            "name": "Short Bow",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_longbow_hobgoblin_01": {
+            "name": "Longbow",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_crossbow_hobgoblin_01": {
+            "name": "Crossbow",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_arrows_bundle_hobgoblin_01": {
+            "name": "Arrow Stock",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_bolts_bundle_hobgoblin_01": {
+            "name": "Bolt Stock",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_spear_hobgoblin_01": {
+            "name": "Spear",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_polearm_hobgoblin_01": {
+            "name": "Pole Arm",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_helmet_hobgoblin_01": {
+            "name": "Helmet",
+            "location_in_room": "hobgoblin armory",
+            "magical": false
+        },
+        "item_silver_gem_belt_01": {
+            "name": "Silver and Gem-Studded Belt",
+            "location_in_room": "worn by the hobgoblin chief",
+            "magical": false
+        },
+        "item_false_bottom_box_01": {
+            "name": "False-Bottom Iron Box Treasure",
+            "location_in_room": "false bottom of huge iron box in the hobgoblin chief's quarters",
+            "magical": false
+        },
+        "item_potion_poison_hobgoblin_01": {
+            "name": "Potion of Poison",
+            "location_in_room": "false bottom of huge iron box",
+            "magical": true
+        },
+        "item_wand_paralyzation_01": {
+            "name": "Wand of Paralyzation",
+            "location_in_room": "concealed in kindling wood near southeast fireplace in the hobgoblin chief's quarters",
+            "magical": true
+        },
+        "item_jeweled_goblet_01": {
+            "name": "Jewel-Encrusted Goblet",
+            "location_in_room": "in the shallow pool",
+            "magical": false
+        },
+        "item_scroll_protection_undead_01": {
+            "name": "Scroll of Protection from Undead",
+            "location_in_room": "inside bone tube in the owlbear nest",
+            "magical": true
+        },
+        "item_key_bugbear_spoils_01": {
+            "name": "Spoils Room Key",
+            "location_in_room": "in the bugbear chieftain's pouch",
+            "magical": false
+        },
+        "item_silk_bundle_01": {
+            "name": "Six Pieces of Silk",
+            "location_in_room": "mixed with bedding in the bugbear chieftain's room",
+            "magical": false
+        },
+        "item_gray_chest_01": {
+            "name": "Gray Chest",
+            "location_in_room": "ledge near the ceiling in the bugbear chieftain's room",
+            "magical": false
+        },
+        "item_alabaster_ivory_statue_01": {
+            "name": "Alabaster and Ivory Statue",
+            "location_in_room": "inside gray chest in the bugbear chieftain's room",
+            "magical": false
+        },
+        "item_potion_healing_bugbear_01": {
+            "name": "Potion of Healing",
+            "location_in_room": "inside gray chest in the bugbear chieftain's room",
+            "magical": true
+        },
+        "item_hand_axe_plus_1_01": {
+            "name": "Hand Axe +1",
+            "location_in_room": "hanging on the wall in the bugbear chieftain's room",
+            "magical": true
+        },
+        "item_shield_plus_1_herb_tray_01": {
+            "name": "Shield +1",
+            "location_in_room": "used as a tray for dried herbs in the bugbear spoils room",
+            "magical": true
+        },
+        "item_dried_herbs_01": {
+            "name": "Dried Herbs",
+            "location_in_room": "on shield tray in the bugbear spoils room",
+            "magical": false
+        },
+        "item_high_quality_foodstuffs_01": {
+            "name": "High-Quality Dried and Salted Foodstuffs",
+            "location_in_room": "bugbear spoils room",
+            "magical": false
+        },
+        "item_leather_hides_01": {
+            "name": "Leather Hides",
+            "location_in_room": "stacked in the bugbear spoils room",
+            "magical": false
+        },
+        "item_barrel_ale_01": {
+            "name": "Barrel of Ale",
+            "location_in_room": "bugbear spoils room",
+            "magical": false
+        },
+        "item_tun_wine_01": {
+            "name": "Tun of Wine",
+            "location_in_room": "bugbear spoils room",
+            "magical": false
+        },
+        "item_keg_oil_01": {
+            "name": "Small Keg of Oil",
+            "location_in_room": "bugbear spoils room",
+            "magical": false
+        },
+        "item_garnet_throne_01": {
+            "name": "Large Garnet",
+            "location_in_room": "set in throne chair back in the Hall of Skeletons",
+            "magical": false
+        },
+        "item_amulet_protection_good_01": {
+            "name": "Amulet of Protection from Good",
+            "location_in_room": "worn by shrine clerics",
+            "magical": true
+        },
+        "item_bronze_goblet_evil_01": {
+            "name": "Ancient Bronze Goblet",
+            "location_in_room": "on the altar in the Chapel of Evil Chaos",
+            "magical": true
+        },
+        "item_bronze_goblet_evil_02": {
+            "name": "Ancient Bronze Goblet",
+            "location_in_room": "on the altar in the Chapel of Evil Chaos",
+            "magical": true
+        },
+        "item_bronze_bowl_evil_01": {
+            "name": "Ancient Bronze Bowl",
+            "location_in_room": "on the altar in the Chapel of Evil Chaos",
+            "magical": true
+        },
+        "item_bronze_ewer_evil_01": {
+            "name": "Ancient Bronze Ewer",
+            "location_in_room": "on the altar in the Chapel of Evil Chaos",
+            "magical": true
+        },
+        "item_copper_chain_skull_01": {
+            "name": "Copper Chain with Skull Clasp",
+            "location_in_room": "worn by shrine adepts",
+            "magical": false
+        },
+        "item_copper_dishes_01": {
+            "name": "Copper Dishes and Vessels",
+            "location_in_room": "on the table in the adepts' chamber",
+            "magical": false
+        },
+        "item_throne_black_gem_01": {
+            "name": "Black Throne Gem",
+            "location_in_room": "set in the great ivory throne in the Temple of Evil Chaos",
+            "magical": false
+        },
+        "item_throne_red_gem_01": {
+            "name": "Red Throne Gem",
+            "location_in_room": "set in the great ivory throne in the Temple of Evil Chaos",
+            "magical": false
+        },
+        "item_throne_large_red_gem_01": {
+            "name": "Large Red Throne Gem",
+            "location_in_room": "set in the great ivory throne in the Temple of Evil Chaos",
+            "magical": false
+        },
+        "item_gold_flagon_01": {
+            "name": "Golden Flagon",
+            "location_in_room": "anteroom of the evil priest",
+            "magical": false
+        },
+        "item_gold_cup_01": {
+            "name": "Gold Cup",
+            "location_in_room": "anteroom of the evil priest",
+            "magical": false
+        },
+        "item_snake_staff_02": {
+            "name": "Snake Staff",
+            "location_in_room": "carried by the evil priest",
+            "magical": true
+        },
+        "item_mace_priest_01": {
+            "name": "Mace",
+            "location_in_room": "hanging from the evil priest's belt",
+            "magical": false
+        },
+        "item_black_gem_ring_01": {
+            "name": "Gold Ring with Black Gem",
+            "location_in_room": "worn by the evil priest",
+            "magical": false
+        },
+        "item_scroll_cleric_evil_01": {
+            "name": "Cleric Scroll",
+            "location_in_room": "carried by the evil priest",
+            "magical": true
+        },
+        "item_potion_gaseous_form_priest_01": {
+            "name": "Potion of Gaseous Form",
+            "location_in_room": "carried by the evil priest",
+            "magical": true
+        },
+        "item_demon_idol_gem_eye_01": {
+            "name": "Gem Eye of Demon Idol",
+            "location_in_room": "set in the demon idol above the bed",
+            "magical": false
+        },
+        "item_spilled_gold_escape_01": {
+            "name": "500 Gold Pieces",
+            "location_in_room": "inside secret wardrobe escape cache",
+            "magical": false
+        },
+        "item_spilled_gem_escape_01": {
+            "name": "50 Small Gems",
+            "location_in_room": "inside secret wardrobe escape cache",
+            "magical": false
+        },
+        "item_polished_mirror_01": {
+            "name": "Polished Mirror",
+            "location_in_room": "beneath velvet cloth on table in guest chamber",
+            "magical": false
+        },
+        "item_hidden_gold_torturer_01": {
+            "name": "135 Gold Pieces",
+            "location_in_room": "hidden in the torturer's mattress",
+            "magical": false
+        },
+        "item_bracelet_700gp_01": {
+            "name": "Bracelet",
+            "location_in_room": "hidden in the torturer's mattress",
+            "magical": false
+        },
+        "item_sword_plus_2_crypt_01": {
+            "name": "Sword +2",
+            "location_in_room": "secret compartment in the wight's tomb",
+            "magical": true
+        },
+        "item_scroll_protection_undead_02": {
+            "name": "Scroll of Protection from Undead",
+            "location_in_room": "secret compartment in the wight's tomb",
+            "magical": true
+        },
+        "item_helm_alignment_change_01": {
+            "name": "Helm of Alignment Change",
+            "location_in_room": "secret compartment in the wight's tomb",
+            "magical": true
+        },
+        "item_silver_dagger_gemmed_01": {
+            "name": "Silver Dagger with Gemmed Pommel",
+            "location_in_room": "secret compartment in the wight's tomb",
+            "magical": false
+        },
+        "item_wand_enemy_detection_01": {
+            "name": "Wand of Enemy Detection",
+            "location_in_room": "inside the gelatinous cube",
+            "magical": true
+        },
+        "item_potion_stone_to_flesh_01": {
+            "name": "Potion of Stone to Flesh",
+            "location_in_room": "carried by the medusa",
+            "magical": true
+        }
+    }
+}

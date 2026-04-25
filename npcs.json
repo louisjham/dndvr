@@ -1,0 +1,808 @@
+{
+    "npcs": {
+        "npc_gate_guard_01": {
+            "name": "Man-at-Arms",
+            "stats": {
+                "hp": "5",
+                "ac": 3,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Guards the main gate, escorts visitors, and enforces weapon-peace at entry."
+        },
+        "npc_gate_guard_02": {
+            "name": "Man-at-Arms",
+            "stats": {
+                "hp": "5",
+                "ac": 3,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Guards the main gate, escorts visitors, and enforces weapon-peace at entry."
+        },
+        "npc_tower_crossbowman": {
+            "name": "Tower Crossbowman",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2 with crossbow",
+            "damage": "1-6",
+            "behavior": "Maintains overwatch from the flanking towers with loaded crossbow."
+        },
+        "npc_tower_bowman": {
+            "name": "Tower Bowman",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tower reserve armed with longbow, readying for battle in one turn if resting."
+        },
+        "npc_corporal_of_watch": {
+            "name": "Corporal of the Watch",
+            "stats": {
+                "hp": "15",
+                "ac": 2,
+                "mv": "9\"",
+                "hd": "F2"
+            },
+            "attacks": "1",
+            "damage": "2-7",
+            "behavior": "Gruff and suspicious checkpoint commander who admires brave fighters and can be charmed."
+        },
+        "npc_scribe_01": {
+            "name": "Scribe",
+            "stats": {
+                "hp": "4",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "0",
+            "damage": "0",
+            "behavior": "Records the names of all who enter or leave the Keep."
+        },
+        "npc_lackey": {
+            "name": "Lackey",
+            "stats": {
+                "hp": "1-4",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Unarmored servant tending animals, baggage, and guest logistics."
+        },
+        "npc_bailiff": {
+            "name": "Bailiff",
+            "stats": {
+                "hp": "22",
+                "ac": 1,
+                "mv": "9\"",
+                "hd": "F3"
+            },
+            "attacks": "1",
+            "damage": "2-7",
+            "behavior": "Superintendent of the outer bailey; armed, disciplined, and capable of ranged defense with longbow."
+        },
+        "npc_bailiff_guard_leather": {
+            "name": "Bailiff Guard",
+            "stats": {
+                "hp": "4",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tower guard armed with pole arm and hand axe."
+        },
+        "npc_bailiff_guard_chain": {
+            "name": "Bailiff Guard",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tower guard armed with crossbow and sword."
+        },
+        "npc_jewel_merchant": {
+            "name": "Jewel Merchant",
+            "stats": {
+                "hp": "3",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "0",
+            "damage": "0",
+            "behavior": "Wealthy trader awaiting caravan to civilized lands."
+        },
+        "npc_merchant_wife": {
+            "name": "Merchant's Wife",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "0",
+            "damage": "0",
+            "behavior": "Well-dressed spouse of the jewel merchant."
+        },
+        "npc_merchant_guard": {
+            "name": "Merchant Guard",
+            "stats": {
+                "hp": "17",
+                "ac": 4,
+                "mv": "9\"",
+                "hd": "F2"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Professional bodyguard assigned to protect the jewel merchant."
+        },
+        "npc_false_priest": {
+            "name": "Priest",
+            "stats": {
+                "hp": "18",
+                "ac": -1,
+                "mv": "9\"",
+                "hd": "C3"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Appears jovial and helpful, but is actually chaotic evil and will betray adventurers during a crucial encounter in the caves."
+        },
+        "npc_evil_acolyte": {
+            "name": "Acolyte",
+            "stats": {
+                "hp": "7",
+                "ac": 4,
+                "mv": "9\"",
+                "hd": "C1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Silent assistant to the false priest, secretly part of his evil mission."
+        },
+        "npc_smith_01": {
+            "name": "Smith",
+            "stats": {
+                "hp": "11",
+                "ac": 7,
+                "mv": "12\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Works the forge and armory; fights with smithing hammer if needed."
+        },
+        "npc_smith_assistant_01": {
+            "name": "Smith's Assistant",
+            "stats": {
+                "hp": "5",
+                "ac": 8,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Workshop helper who grabs any convenient weapon if danger arises."
+        },
+        "npc_provisioner_01": {
+            "name": "Provisioner",
+            "stats": {
+                "hp": "3",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Sells adventuring gear; in danger he arms himself with leather, shield, and spear."
+        },
+        "npc_trader_01": {
+            "name": "Trader",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Merchant dealing in armor, weapons, and large goods."
+        },
+        "npc_trader_son_01": {
+            "name": "Trader's Son",
+            "stats": {
+                "hp": "3",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Assists in the trader's business and arms for defense when needed."
+        },
+        "npc_banker_01": {
+            "name": "Banker",
+            "stats": {
+                "hp": "12",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "F3"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Retired fighter who manages exchanges, safekeeping, and loans."
+        },
+        "npc_bank_clerk_01": {
+            "name": "Old Clerk",
+            "stats": {
+                "hp": "5",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "M2"
+            },
+            "attacks": "1",
+            "damage": "spell",
+            "behavior": "Scrawny old clerk who handles transactions and has sleep and ventriloquism prepared."
+        },
+        "npc_bank_guard_01": {
+            "name": "Mercenary Guard",
+            "stats": {
+                "hp": "7",
+                "ac": 3,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2 with crossbow",
+            "damage": "1-6",
+            "behavior": "Hired guard stationed inside the bank door in plate mail."
+        },
+        "npc_bank_watchman_01": {
+            "name": "Bank Watchman",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Keep man-at-arms assigned to watch over the bank from the tower."
+        },
+        "npc_watch_captain_01": {
+            "name": "Captain of the Watch",
+            "stats": {
+                "hp": "20",
+                "ac": 2,
+                "mv": "9\"",
+                "hd": "F3"
+            },
+            "attacks": "1",
+            "damage": "2-7",
+            "behavior": "Commands the watch tower garrison."
+        },
+        "npc_watchman_chain_01": {
+            "name": "Watchman",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tower guard in chain mail armed with bow and sword."
+        },
+        "npc_watchman_leather_01": {
+            "name": "Watchman",
+            "stats": {
+                "hp": "4",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tower guard in leather with shield and pole arm."
+        },
+        "npc_tavern_keeper_01": {
+            "name": "Taverner",
+            "stats": {
+                "hp": "6",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Friendly barkeep and source of rumors."
+        },
+        "npc_tavern_son_01": {
+            "name": "Taverner's Son",
+            "stats": {
+                "hp": "5",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Assists at the tavern and fights only if necessary."
+        },
+        "npc_pot_boy_01": {
+            "name": "Pot Boy",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Young tavern worker."
+        },
+        "npc_mercenary_01": {
+            "name": "Mercenary Man-at-Arms",
+            "stats": {
+                "hp": "5",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Hirable soldier looking for work in the tavern."
+        },
+        "npc_guild_master_01": {
+            "name": "Guild Master",
+            "stats": {
+                "hp": "4",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Influential guild official who can strongly affect how travelers are treated within the Keep."
+        },
+        "npc_guild_clerk_01": {
+            "name": "Guild Clerk",
+            "stats": {
+                "hp": "4",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Administrative assistant managing guild fees and records."
+        },
+        "npc_guild_guard_01": {
+            "name": "Guild Guard",
+            "stats": {
+                "hp": "6",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Fanatical guildsman who obeys any order from the Guild Master."
+        },
+        "npc_curate_01": {
+            "name": "Curate",
+            "stats": {
+                "hp": "24",
+                "ac": 0,
+                "mv": "9\"",
+                "hd": "C5"
+            },
+            "attacks": "1",
+            "damage": "2-7",
+            "behavior": "Influential cleric of the Keep who mistrusts the visiting priest and heals members of his congregation."
+        },
+        "npc_acolyte_good_01": {
+            "name": "Acolyte",
+            "stats": {
+                "hp": "6",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "C1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Assistant to the Curate; normally robed but can arm in plate mail and shield when commanded."
+        },
+        "npc_captain_guard_01": {
+            "name": "Captain of the Guard",
+            "stats": {
+                "hp": "24",
+                "ac": 0,
+                "mv": "9\"",
+                "hd": "F3"
+            },
+            "attacks": "1",
+            "damage": "1-6 plus magical bonus",
+            "behavior": "Kind, friendly, and an excellent leader; sometimes moves through the Outer Bailey disguised."
+        },
+        "npc_sergeant_guard_01": {
+            "name": "Sergeant of the Guard",
+            "stats": {
+                "hp": "16",
+                "ac": 2,
+                "mv": "9\"",
+                "hd": "F2"
+            },
+            "attacks": "1",
+            "damage": "3-8",
+            "behavior": "Very strong hard fighter who loves drink and brawling."
+        },
+        "npc_inner_gate_guardsman": {
+            "name": "Guardsman",
+            "stats": {
+                "hp": "5",
+                "ac": 4,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2",
+            "damage": "1-6",
+            "behavior": "Disciplined garrison guard."
+        },
+        "npc_small_tower_guard": {
+            "name": "Tower Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2",
+            "damage": "1-6",
+            "behavior": "Keeps watch from the small tower."
+        },
+        "npc_corporal_guard_01": {
+            "name": "Corporal of the Guard",
+            "stats": {
+                "hp": "9",
+                "ac": 0,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6 plus magical bonus",
+            "behavior": "Tower commander responsible for readiness and discipline."
+        },
+        "npc_stable_lackey_01": {
+            "name": "Stable Lackey",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Tends horses and stable chores."
+        },
+        "npc_stable_guard_01": {
+            "name": "Stable Guard",
+            "stats": {
+                "hp": "4",
+                "ac": 4,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Guards the cavalry stable."
+        },
+        "npc_great_tower_guard": {
+            "name": "Great Tower Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 4,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2",
+            "damage": "1-6",
+            "behavior": "Fortress garrison soldier."
+        },
+        "npc_fortress_guard_crossbow": {
+            "name": "Fortress Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 3,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2",
+            "damage": "1-6",
+            "behavior": "Plate-armored wall guard."
+        },
+        "npc_fortress_guard_sword": {
+            "name": "Fortress Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 2,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Plate-and-shield interior guard."
+        },
+        "npc_heavy_cavalry_01": {
+            "name": "Heavy Cavalryman",
+            "stats": {
+                "hp": "8",
+                "ac": 2,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Heavy cavalry trooper quartered in the fortress."
+        },
+        "npc_medium_cavalry_01": {
+            "name": "Medium Cavalryman",
+            "stats": {
+                "hp": "6",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Medium cavalry trooper."
+        },
+        "npc_courier_01": {
+            "name": "Courier",
+            "stats": {
+                "hp": "3",
+                "ac": 7,
+                "mv": "12\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Messenger quartered temporarily in the fortress."
+        },
+        "npc_castellan_scribe_01": {
+            "name": "Scribe",
+            "stats": {
+                "hp": "11",
+                "ac": 2,
+                "mv": "9\"",
+                "hd": "C2"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Clerical assistant to the Castellan, austere and battle-capable."
+        },
+        "npc_castellan_advisor_01": {
+            "name": "Advisor",
+            "stats": {
+                "hp": "18",
+                "ac": 0,
+                "mv": "12\"",
+                "hd": "E3"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Elven advisor to the Castellan, cultured, equipped with magic and fire resistance."
+        },
+        "npc_central_tower_guard_crossbow": {
+            "name": "Central Tower Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 3,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1 or 1/2",
+            "damage": "1-6",
+            "behavior": "Off-duty fortress guard."
+        },
+        "npc_central_tower_guard_sword": {
+            "name": "Central Tower Guard",
+            "stats": {
+                "hp": "5",
+                "ac": 2,
+                "mv": "6\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Off-duty fortress guard in plate and shield."
+        },
+        "npc_castellan_01": {
+            "name": "Castellan",
+            "stats": {
+                "hp": "48",
+                "ac": -3,
+                "mv": "6\"",
+                "hd": "F6"
+            },
+            "attacks": "1",
+            "damage": "1-6 plus magical bonus",
+            "behavior": "Commander of the Keep; brave, honest, clever, and sometimes hasty in judgment."
+        },
+        "npc_raider_leader_01": {
+            "name": "Raider Leader",
+            "stats": {
+                "hp": "12",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F2"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Chaotic fighter leading a hidden spy camp near the Keep."
+        },
+        "npc_raider_lieutenant_01": {
+            "name": "Raider Lieutenant",
+            "stats": {
+                "hp": "7",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Second-in-command at the raider camp."
+        },
+        "npc_raider_bowman_01": {
+            "name": "Raider Bowman",
+            "stats": {
+                "hp": "4",
+                "ac": 7,
+                "mv": "12\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Camp archer spying on the Keep."
+        },
+        "npc_raider_spearman_01": {
+            "name": "Raider Spearman",
+            "stats": {
+                "hp": "5",
+                "ac": 6,
+                "mv": "9\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Chaotic spearman serving in the raider camp."
+        },
+        "npc_mad_hermit_01": {
+            "name": "Mad Hermit",
+            "stats": {
+                "hp": "15",
+                "ac": 4,
+                "mv": "12\"",
+                "hd": "T3"
+            },
+            "attacks": "1 at +2",
+            "damage": "3-8",
+            "behavior": "Insane forest hermit who may feign friendliness, then betray the party and strike from behind."
+        },
+        "npc_merchant_prisoner_01": {
+            "name": "Merchant Prisoner",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "0",
+            "damage": "0",
+            "behavior": "Half-dead captive intended for the feast. If rescued, his guild grants rewards."
+        },
+        "npc_man_at_arms_prisoner_01": {
+            "name": "Man-at-Arms Prisoner",
+            "stats": {
+                "hp": "5",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "F1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Former guard of the merchant. Will enter service if rescued and armed."
+        },
+        "npc_merchant_wife_prisoner_01": {
+            "name": "Merchant's Wife Prisoner",
+            "stats": {
+                "hp": "2",
+                "ac": 9,
+                "mv": "12\"",
+                "hd": "0"
+            },
+            "attacks": "0",
+            "damage": "0",
+            "behavior": "Merchant's wife marked for the feast. Rewards rescuers back at the Keep."
+        },
+        "npc_shrine_acolyte_01": {
+            "name": "Acolyte",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "C1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Low-ranking evil cleric in shrine service, wearing chain mail beneath robes."
+        },
+        "npc_shrine_acolyte_leader_01": {
+            "name": "Acolyte Leader",
+            "stats": {
+                "hp": "4",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "C1"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Leader of the acolytes, wearing an amulet of protection from good."
+        },
+        "npc_shrine_adept_01": {
+            "name": "Adept",
+            "stats": {
+                "hp": "8",
+                "ac": 3,
+                "mv": "6\"",
+                "hd": "C2"
+            },
+            "attacks": "1",
+            "damage": "1-6",
+            "behavior": "Mid-ranking evil cleric who uses spells first and flees to sound the great bell if pressed."
+        },
+        "npc_evil_priest_01": {
+            "name": "Evil Priest",
+            "stats": {
+                "hp": "14",
+                "ac": 0,
+                "mv": "9\"",
+                "hd": "C3"
+            },
+            "attacks": "1",
+            "damage": "2-7",
+            "behavior": "Head cleric of the shrine, cunning and ruthless. Uses spells and escape routes if endangered."
+        },
+        "npc_torturer_01": {
+            "name": "Torturer",
+            "stats": {
+                "hp": "19",
+                "ac": 5,
+                "mv": "9\"",
+                "hd": "F3"
+            },
+            "attacks": "1",
+            "damage": "3-8",
+            "behavior": "Cruel executioner and keeper of the torture chamber who attacks unauthorized entrants on sight."
+        }
+    }
+}
